@@ -252,6 +252,26 @@ class InputGroup:
         return self.data.__iter__()
 
 
+type Range = tuple[int, int]
+type Ranges = list[Range]
+
+
+def compress_ranges(ranges: Ranges) -> Ranges:
+    ranges.sort()
+    new_ranges: Ranges = []
+    start, end = ranges[0]
+    for rng in ranges[1:]:
+        if rng[0] <= end:
+            # we're inside the current range, compress
+            end = max(rng[1], end)
+            continue
+        # we're outside the current range, start a new one.
+        new_ranges.append((start, end))
+        start, end = rng
+    new_ranges.append((start, end))
+    return new_ranges
+
+
 SCANNER = re.compile(r"-?[0-9]+")
 
 
