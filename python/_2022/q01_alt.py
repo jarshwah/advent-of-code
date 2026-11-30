@@ -1,6 +1,7 @@
 import dataclasses
 
 import aocd
+
 import utils
 
 
@@ -17,7 +18,7 @@ def part_one(elves: list[Elf]) -> int:
     """
     Find the sum of calories of the elf holding the most calories.
     """
-    return sorted(elves, reverse=True)[0].total_calories
+    return max(elves).total_calories
 
 
 def part_two(elves: list[Elf]) -> int:

@@ -45,7 +45,7 @@ class Puzzle(utils.Puzzle):
         SIZE = sum(nums)
         DISK: list[int | None] = [None] * SIZE
         fp = 0
-        for size, file_num, is_free in zip(nums, range(0, len(nums)), cycle([False, True])):
+        for size, file_num, is_free in zip(nums, range(len(nums)), cycle([False, True])):
             if not is_free:
                 DISK[fp : fp + size] = [file_num // 2] * size
             fp += size
@@ -66,7 +66,7 @@ class Puzzle(utils.Puzzle):
         FREE_MAP: list[tuple[int, int]] = []
         DATA_MAP: list[tuple[int, int, int]] = []
         fp = 0
-        for size, file_num, is_free in zip(nums, range(0, len(nums)), cycle([False, True])):
+        for size, file_num, is_free in zip(nums, range(len(nums)), cycle([False, True])):
             if not is_free:
                 DATA_MAP.append((size, fp, file_num // 2))
             elif size > 0:

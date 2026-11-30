@@ -36,9 +36,7 @@ def parse_input(data: str) -> tuple[list[Board], Numbers, Lookup]:
 def check_bingo(boards: Boards, board_num: int, row_pos: int, col_pos: int) -> bool:
     if sum(boards[board_num][row_pos]) == -5:
         return True
-    if sum(row[col_pos] for row in boards[board_num]) == -5:
-        return True
-    return False
+    return sum(row[col_pos] for row in boards[board_num]) == -5
 
 
 def part_one(data: str) -> int:

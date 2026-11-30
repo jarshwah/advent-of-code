@@ -1,13 +1,11 @@
-import typing as t
-
 import aocd
 
 
-def part_one(data: t.List[str]) -> int:
+def part_one(data: list[str]) -> int:
     return sum(len(set(rec.replace("\n", ""))) for rec in data)
 
 
-def part_two(data: t.List[str]) -> int:
+def part_two(data: list[str]) -> int:
     return sum(
         len(set.intersection(*[set(person) for person in group.splitlines()])) for group in data
     )

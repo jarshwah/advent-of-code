@@ -1,6 +1,7 @@
 import string
 
 import aocd
+
 import utils
 
 priority = f" {string.ascii_letters}"  # space at the front so that a is index 1

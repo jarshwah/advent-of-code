@@ -75,8 +75,10 @@ def wander(
     grid: utils.Grid[str],
     guard: utils.Point,
     direction: utils.Point,
-    prev_visited: set[tuple[utils.Point, utils.Point]] = set(),
+    prev_visited: set[tuple[utils.Point, utils.Point]] | None = None,
 ) -> tuple[set[tuple[utils.Point, utils.Point]], bool]:
+    if prev_visited is None:
+        prev_visited = set()
     visited = set(prev_visited) | {(guard, direction)}
     while guard in grid:
         new_pos = utils.point_add(guard, direction)

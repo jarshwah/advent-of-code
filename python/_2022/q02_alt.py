@@ -1,6 +1,7 @@
 import enum
 
 import aocd
+
 import utils
 
 
@@ -14,9 +15,9 @@ class Choice(enum.Enum):
     A = Shape.Rock
     B = Shape.Paper
     C = Shape.Scissors
-    X = Shape.Rock
-    Y = Shape.Paper
-    Z = Shape.Scissors
+    X = Shape.Rock  # noqa: PIE796
+    Y = Shape.Paper  # noqa: PIE796
+    Z = Shape.Scissors  # noqa: PIE796
 
 
 class Result(enum.IntEnum):

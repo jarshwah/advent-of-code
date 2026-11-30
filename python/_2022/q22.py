@@ -5,6 +5,7 @@ import enum
 from collections.abc import Callable
 
 import aocd
+
 from utils import Point
 
 
@@ -74,7 +75,7 @@ def parse_locations(grid: str) -> dict[Point, Node]:
                 continue
             if char == " ":
                 continue
-            empty = True if char == "." else False
+            empty = char == "."
             locations[rn, cn] = Node(row=rn, col=cn, empty=empty)
     return locations
 
@@ -166,7 +167,7 @@ def solve(
 
 def test():
     # has trailing whitespace so read from file
-    test_input = open("./q22.example").read()
+    test_input = open("./q22.example").read()  # noqa: SIM115
     answer_1 = solve(test_input, edge_map_2d)
     assert answer_1 == 6032, answer_1
 

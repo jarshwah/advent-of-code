@@ -13,7 +13,7 @@ dependencies = [
     "ipython>=9.19.1",
     "matplotlib>=3.11.2",
     "more-itertools>=11.2.1",
-    "mypy==1.14.1",
+    "mypy>=2.4.1",
     "networkx>=3.7",
     "numpy>=2.5.5",
     "parse>=1.22.4",
@@ -75,7 +75,6 @@ follow_untyped_imports = false
 
 
 [tool.ruff]
-target-version = "py314"
 line-length = 100
 extend-exclude = [
     ".DS_Store",
@@ -85,7 +84,9 @@ extend-exclude = [
 
 [tool.ruff.lint]
 ignore = [
-    "E701"
+    "E701",
+    "PLC0206",
+
 ]
 
 [tool.ruff.lint.per-file-ignores]

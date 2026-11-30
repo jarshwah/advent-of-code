@@ -1,6 +1,7 @@
 from collections import deque
 
 import aocd
+
 from utils import (
     DOWN,
     DOWNLEFT,

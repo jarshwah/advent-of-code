@@ -31,7 +31,7 @@ def part_two(raw: str) -> int:
         for line in network
         if (parsed := parse("{start} = ({left}, {right})", line))
     }
-    starting_nodes = [key for key in nodes.keys() if key.endswith("A")]
+    starting_nodes = [key for key in nodes if key.endswith("A")]
     steps_to_end: list[int] = []
     for node in starting_nodes:
         step = 0

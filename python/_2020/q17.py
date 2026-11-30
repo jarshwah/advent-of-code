@@ -3,6 +3,7 @@ from collections import deque
 from collections.abc import Callable
 
 import aocd
+
 from utils import Point3d, Point4d, PointNd
 
 

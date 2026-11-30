@@ -1,3 +1,4 @@
+import itertools
 from collections import Counter
 
 import aocd
@@ -8,7 +9,7 @@ def part_one(data: str) -> int:
     code = lines[0]
     transforms = {s[0]: s[1] for x in lines[2:] if (s := x.split(" -> "))}
     for n in range(10):
-        pairs = [f"{x}{y}" for x, y in zip(code, code[1:])]
+        pairs = [f"{x}{y}" for x, y in itertools.pairwise(code)]
         new_code = []
         for idx, pair in enumerate(pairs, 1):
             new = transforms[pair]
@@ -26,7 +27,7 @@ def part_two(data: str) -> int:
     lines = data.splitlines()
     code = lines[0]
     transforms = {tuple(s[0]): s[1] for x in lines[2:] if (s := x.split(" -> "))}
-    c1 = Counter(zip(code, code[1:]))
+    c1 = Counter(itertools.pairwise(code))
     for n in range(40):
         c2 = Counter()
         for pair in c1:

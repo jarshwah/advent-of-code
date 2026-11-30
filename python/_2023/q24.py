@@ -28,9 +28,7 @@ def solve_xy(
     solver.add(y1 + (p1 * vy1) <= upper)
     solver.add(y1 + (p1 * vy1) >= lower)
 
-    if solver.check() == z3.sat:
-        return True
-    return False
+    return solver.check() == z3.sat
 
 
 def solve_xyz(

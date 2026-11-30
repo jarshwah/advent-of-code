@@ -142,7 +142,7 @@ def part_two(raw: str, output_gate: str) -> int:
         network[gate] for gate in network if output_gate in network[gate].outputs
     )
     if not isinstance(rx_parent, Conjunction):
-        raise ValueError("rx parent is not a conjunction")
+        raise TypeError("rx parent is not a conjunction")
 
     parents = {
         parent_gate.name: 0

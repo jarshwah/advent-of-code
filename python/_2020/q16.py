@@ -1,18 +1,17 @@
-from collections import defaultdict
 import itertools
 import math
-from parse import compile
-import typing as t
+from collections import defaultdict
+
 import aocd
+from parse import compile
 
 from utils import only
 
-
-Range = t.Set[int]
-Sections = t.Dict[str, Range]
-Ticket = t.List[int]
-Tickets = t.List[Ticket]
-InputData = t.Tuple[Sections, Ticket, Tickets]
+Range = set[int]
+Sections = dict[str, Range]
+Ticket = list[int]
+Tickets = list[Ticket]
+InputData = tuple[Sections, Ticket, Tickets]
 
 
 range_parser = compile("{location}: {r1s:d}-{r1e:d} or {r2s:d}-{r2e:d}")
@@ -51,10 +50,10 @@ def part_two(sections: Sections, your_ticket: Ticket, nearby: Tickets) -> int:
         your_ticket
     ]
 
-    columns: t.List[Range] = [
+    columns: list[Range] = [
         {ticket[n] for ticket in valid_tickets} for n in range(len(your_ticket))
     ]
-    candidates: t.Dict[str, t.Set[int]] = defaultdict(set)
+    candidates: dict[str, set[int]] = defaultdict(set)
 
     # multiple candidates for each section
     for section, valid_range in sections.items():

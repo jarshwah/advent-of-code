@@ -18,7 +18,7 @@ class Instruction:
     @classmethod
     def from_line(cls, line: str) -> Instruction:
         onoff, x1, x2, y1, y2, z1, z2 = parse("{} x={}..{},y={}..{},z={}..{}", line)
-        on = True if onoff.strip() == "on" else False
+        on = onoff.strip() == "on"
         x = tuple(sorted([int(x1), int(x2)]))
         y = tuple(sorted([int(y1), int(y2)]))
         z = tuple(sorted([int(z1), int(z2)]))
@@ -68,7 +68,7 @@ class Instruction:
         iy = self.overlapping_dimension(self.y_range, other.y_range)
         iz = self.overlapping_dimension(self.z_range, other.z_range)
         if None in (ix, iy, iz):
-            return None
+            return
         # on/off doesn't matter recursively
         overlap = Instruction(x_range=ix, y_range=iy, z_range=iz, on=False)
         for i in self.intersections:

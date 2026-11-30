@@ -131,9 +131,9 @@ def tumble_topo(brick: Brick) -> int:
         queue.extend(curr.stacked_beneath)
 
     tumbled = {brick}
-    for brick in graph.static_order():
-        if len(brick.stacked_on - tumbled) == 0:
-            tumbled.add(brick)
+    for new_brick in graph.static_order():
+        if len(new_brick.stacked_on - tumbled) == 0:
+            tumbled.add(new_brick)
     # The removed node is not tumbled, so subtract 1
     return len(tumbled) - 1
 

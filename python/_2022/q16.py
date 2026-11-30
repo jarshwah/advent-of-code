@@ -6,6 +6,7 @@ from dataclasses import dataclass
 
 import aocd
 import networkx as nx
+
 import utils
 
 re_valves = re.compile(r"([A-Z]{2})")

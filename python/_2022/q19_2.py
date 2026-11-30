@@ -7,6 +7,7 @@ from enum import Enum
 from functools import cached_property
 
 import aocd
+
 import utils
 
 parser = (

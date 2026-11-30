@@ -3,27 +3,27 @@ import dataclasses
 import itertools
 import time
 import typing as t
-import terminaltables
-from functools import lru_cache
+from functools import cache
 
 import aocd
+import terminaltables
 
-Place = t.Optional[bool]
-Board = t.List[t.List[Place]]
-Coords = t.Tuple[int, int]
-Neighbours = t.List[Coords]
+Place = bool | None
+Board = list[list[Place]]
+Coords = tuple[int, int]
+Neighbours = list[Coords]
 
 
 @dataclasses.dataclass
 class GameOfSeats:
-    boards: t.Tuple[Board, Board]
+    boards: tuple[Board, Board]
     board_pointer = 1
 
-    def __init__(self, initial_state: t.List[str]):
+    def __init__(self, initial_state: list[str]):
         board_one: Board = []
         board_two: Board = []
         for line in initial_state:
-            row: t.List[Place] = []
+            row: list[Place] = []
             row.append(None)
             for place in line:
                 row.append(self.convert(place))
@@ -101,7 +101,7 @@ class GameOfSeats:
         y_len = len(board) - 1
         x_len = len(board[0]) - 1
 
-        @lru_cache(maxsize=None)
+        @cache
         def get(y: int, x: int):
             return list(
                 filter(
@@ -158,7 +158,7 @@ class GameOfSeats:
         position: Coords,
         iter_func: t.Callable[[int, int], bool],
         direction_func: t.Callable[[int, int], Coords],
-    ) -> t.Optional[Coords]:
+    ) -> Coords | None:
         board = self.boards[self.board_pointer]
         cy, cx = position
         while iter_func(cy, cx):
@@ -203,12 +203,12 @@ class GameOfSeats:
         time.sleep(0.01)
 
 
-def part_one(data: t.List[str]) -> int:
+def part_one(data: list[str]) -> int:
     game = GameOfSeats(data)
     return game.play(tolerance=4, immediate=True)
 
 
-def part_two(data: t.List[str]) -> int:
+def part_two(data: list[str]) -> int:
     game = GameOfSeats(data)
     return game.play(tolerance=5, immediate=False)
 

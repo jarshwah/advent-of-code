@@ -1,4 +1,7 @@
+import itertools
+
 import aocd
+
 import utils
 
 
@@ -22,7 +25,7 @@ def solve(raw: str, knots: int) -> int:
                 case _:
                     raise ValueError(direction)
             rope[0] = head
-            for pos, ht in enumerate(zip(rope, rope[1:]), 1):
+            for pos, ht in enumerate(itertools.pairwise(rope), 1):
                 (hr, hc), (tr, tc) = ht
                 while max(abs(hr - tr), abs(hc - tc)) > 1:
                     if abs(hr - tr) > 0:

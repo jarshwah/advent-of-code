@@ -3,7 +3,7 @@ from __future__ import annotations
 import dataclasses
 import enum
 import operator
-import typing as t
+
 import aocd
 
 
@@ -18,7 +18,7 @@ class Heading(enum.IntEnum):
         degrees = -deg if lr == "L" else +deg
         return Heading((self + degrees) % 4)
 
-    def move(self, units: int) -> t.List[int, int]:
+    def move(self, units: int) -> list[int, int]:
         if self is Heading.E:
             return [0, units]
         elif self is Heading.W:
@@ -47,7 +47,7 @@ class Waypoint:
         else:
             raise ValueError
 
-    def coords(self, units: int) -> t.List[int, int]:
+    def coords(self, units: int) -> list[int, int]:
         return [self.ns * units, self.ew * units]
 
     def rotate(self, degrees: int, right=True):

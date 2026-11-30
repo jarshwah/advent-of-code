@@ -49,11 +49,11 @@ class Puzzle(utils.Puzzle):
         for inst in instructions.findall(input.string):
             match inst:
                 case "do", *_:
-                    doing = True  # type: ignore [unreachable]
+                    doing = True
                 case _, "don't", *_:
-                    doing = False  # type: ignore [unreachable]
+                    doing = False
                 case (*_, x, y) if doing:
-                    computation += int(x) * int(y)  # type: ignore [unreachable]
+                    computation += int(x) * int(y)
         return computation
 
 

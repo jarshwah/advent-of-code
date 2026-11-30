@@ -1,13 +1,12 @@
-from functools import lru_cache
+from collections import Counter
+from functools import cache
 
-import typing as t
 import aocd
 
-from collections import Counter
 from utils import int_numbers
 
 
-def part_one(data: t.List[int]) -> int:
+def part_one(data: list[int]) -> int:
     data = sorted(data)
     # include outlet and device
     data = [0] + data + [data[-1] + 3]
@@ -15,12 +14,12 @@ def part_one(data: t.List[int]) -> int:
     return counter[1] * counter[3]
 
 
-def part_two(data: t.List[int]) -> int:
+def part_two(data: list[int]) -> int:
     data = sorted(data)
     valid = set(data)
     last = max(data)
 
-    @lru_cache(maxsize=None)
+    @cache
     def combos(jolt):
         if jolt == last:
             return 1

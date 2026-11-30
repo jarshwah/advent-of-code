@@ -10,7 +10,7 @@ class Puzzle(utils.Puzzle):
         for orbitting, orbitter in input.group("\n", ")").strings:
             orbits[orbitter] = orbitting
         num_orbits = 0
-        for orbitter in orbits.keys():
+        for orbitter in orbits:
             num_orbits += 1
             orbitting = orbits[orbitter]
             while orbitting != "COM":

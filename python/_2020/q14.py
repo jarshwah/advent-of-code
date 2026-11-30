@@ -6,7 +6,7 @@ from parse import compile
 parser = compile("mem[{address:d}] = {value:d}")
 
 
-def part_one(data: t.List[str]) -> int:
+def part_one(data: list[str]) -> int:
     mask = "X" * 36
     memory = {}
     for instruction in data:
@@ -23,7 +23,7 @@ def part_one(data: t.List[str]) -> int:
     return sum(memory.values())
 
 
-def part_two(data: t.List[str]) -> int:
+def part_two(data: list[str]) -> int:
     memory = {}
 
     def gen_masks(mask: str) -> t.Iterable[str]:

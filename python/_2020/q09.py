@@ -1,10 +1,9 @@
 import itertools
-import typing as t
 
 import aocd
 
 
-def part_one_optimised(data: t.List[int]) -> int:
+def part_one_optimised(data: list[int]) -> int:
     """
     I expected that this version would have better performance as it doesn't
     need to re-compute the combinations of all "middle" numbers. Turns out that
@@ -28,7 +27,7 @@ def part_one_optimised(data: t.List[int]) -> int:
     return -1
 
 
-def part_one(data: t.List[int]) -> int:
+def part_one(data: list[int]) -> int:
     """5.75ms"""
     low = 0
     high = 25
@@ -43,7 +42,7 @@ def part_one(data: t.List[int]) -> int:
     return -1
 
 
-def part_two(data: t.List[int], target: int) -> int:
+def part_two(data: list[int], target: int) -> int:
     if target <= 0:
         return -1
     start = end = 0

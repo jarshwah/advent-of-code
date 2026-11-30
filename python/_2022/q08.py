@@ -1,6 +1,7 @@
 from collections import defaultdict
 
 import aocd
+
 import utils
 
 

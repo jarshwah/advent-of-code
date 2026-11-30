@@ -1,13 +1,12 @@
 import itertools
 import math
-import typing as t
 
 import aocd
 
 import utils
 
 
-def part_one(numbers: t.List[int]):
+def part_one(numbers: list[int]):
     """
     Find the two numbers that sum to 2020 and multiply them for the answer
 
@@ -29,7 +28,7 @@ def part_one(numbers: t.List[int]):
     print("No Solution")
 
 
-def part_two(numbers: t.List[int]):
+def part_two(numbers: list[int]):
     """
     Find the three numbers that sum to 2020 and multiply them for the answer
 

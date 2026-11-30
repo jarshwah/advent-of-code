@@ -35,7 +35,7 @@ class Moon:
             abs(self.vx) + abs(self.vy) + abs(self.vz)
         )
 
-    def __lshift__(self, that: "Moon") -> "Moon":
+    def __lshift__(self, that: Moon) -> Moon:
         self.vx += cmp(self.x, that.x)
         self.vy += cmp(self.y, that.y)
         self.vz += cmp(self.z, that.z)

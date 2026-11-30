@@ -1,3 +1,5 @@
+import itertools
+
 import aocd
 
 import utils
@@ -7,7 +9,7 @@ def part_one(numbers: list[int]) -> int:
     """
     Find the count of increasing depth given a list of depths
     """
-    return sum(pair[1] > pair[0] for pair in zip(numbers, numbers[1:]))
+    return sum(pair[1] > pair[0] for pair in itertools.pairwise(numbers))
 
 
 def part_two(numbers: list[int]) -> int:
@@ -15,7 +17,7 @@ def part_two(numbers: list[int]) -> int:
     Find the count of increasing depth for a 3 dimensional sliding window of depth sums
     """
     windows = list(zip(numbers, numbers[1:], numbers[2:]))
-    return sum(sum(pair[1]) > sum(pair[0]) for pair in zip(windows, windows[1:]))
+    return sum(sum(pair[1]) > sum(pair[0]) for pair in itertools.pairwise(windows))
 
 
 def test():

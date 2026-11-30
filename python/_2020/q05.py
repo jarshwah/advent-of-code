@@ -1,15 +1,13 @@
-import typing as t
 import aocd
-
 
 table = str.maketrans("FBLR", "0101")
 
 
-def part_one(passes: t.List[str]) -> int:
+def part_one(passes: list[str]) -> int:
     return max(int(bp.translate(table), 2) for bp in passes)
 
 
-def part_two(passes: t.List[str]) -> int:
+def part_two(passes: list[str]) -> int:
     ordered = sorted(int(bp.translate(table), 2) for bp in passes)
     return next(bp + 1 for n, bp in enumerate(ordered) if ordered[n + 1] == bp + 2)
 

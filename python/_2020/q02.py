@@ -1,15 +1,13 @@
-import typing as t
-
 import aocd
 
 
-def parse(policy: str) -> t.Tuple[int, int, str, str]:
+def parse(policy: str) -> tuple[int, int, str, str]:
     count_range, letter, password = policy.split()
     low, _, high = count_range.partition("-")
     return int(low), int(high), letter[0], password
 
 
-def part_one(policies: t.List[str]) -> int:
+def part_one(policies: list[str]) -> int:
     counter = 0
     for policy in policies:
         low, high, letter, password = parse(policy)
@@ -18,7 +16,7 @@ def part_one(policies: t.List[str]) -> int:
     return counter
 
 
-def part_two(policies: t.List[str]) -> int:
+def part_two(policies: list[str]) -> int:
     counter = 0
     for policy in policies:
         low, high, letter, password = parse(policy)

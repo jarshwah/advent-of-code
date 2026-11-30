@@ -1,6 +1,7 @@
 import aocd
-import utils
 import z3
+
+import utils
 
 
 def part_one(raw: str, row: int) -> int:

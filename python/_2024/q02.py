@@ -1,4 +1,5 @@
-from typing import Sequence
+import itertools
+from collections.abc import Sequence
 
 import utils
 
@@ -11,7 +12,7 @@ def is_safe(nums: Sequence[int], low: int, high: int) -> bool:
     ie [5, 4, 3, 2, 1] is safe with low=1, high=3
     ie [1, 2, 3, 2, 1] is not safe with low=1, high=3
     """
-    diffs = [left - right for left, right in zip(nums, nums[1:])]
+    diffs = [left - right for left, right in itertools.pairwise(nums)]
     same_direction = all(d < 0 for d in diffs) or all(d > 0 for d in diffs)
     within_tolerance = all(low <= abs(d) <= high for d in diffs)
     return same_direction and within_tolerance

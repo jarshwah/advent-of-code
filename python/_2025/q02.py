@@ -35,7 +35,7 @@ class Puzzle(utils.Puzzle):
                 continue
             prefix = spid[:length]
             if all(
-                (spid[start : start + length] == prefix for start in range(0, length_spid, length))
+                spid[start : start + length] == prefix for start in range(0, length_spid, length)
             ):
                 return product_id
         return 0

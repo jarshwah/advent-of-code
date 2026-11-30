@@ -10,7 +10,7 @@ def resolve(data: str) -> tuple[int, int, int, int]:
 
 
 def part_one(data: str) -> int:
-    x1, x2, y1, y2 = resolve(data)
+    _x1, _x2, y1, _y2 = resolve(data)
     return utils.triangle_number(abs(y1 + 1))
 
 

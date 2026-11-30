@@ -1,6 +1,7 @@
 import typing as t
 
 import aocd
+
 from utils import Point
 
 

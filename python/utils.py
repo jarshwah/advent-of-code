@@ -8,12 +8,12 @@ import multiprocessing
 import pathlib
 import re
 from collections import deque
-from collections.abc import Callable, Collection, Hashable, Iterable, Iterator, Sequence
+from collections.abc import Callable, Collection, Generator, Hashable, Iterable, Iterator, Sequence
 from contextlib import contextmanager
 from copy import deepcopy
 from enum import Enum, StrEnum
 from functools import cached_property
-from typing import Any, Generator, Self, TypedDict, TypeVar
+from typing import Any, Self, TypedDict, TypeVar
 
 import aocd
 import networkx as nx
@@ -180,7 +180,7 @@ class InputList:
         """
         return InputGroup(data=[inp.split(sep) for inp in self.data])
 
-    def __iter__(self) -> Iterable[Input]:
+    def __iter__(self) -> Iterator[Input]:
         return self.data.__iter__()
 
 
@@ -248,7 +248,7 @@ class InputGroup:
         """
         return Grid(rows=((int(item) for item in row) for group in self.strings for row in group))
 
-    def __iter__(self) -> Iterable[InputList]:
+    def __iter__(self) -> Iterator[InputList]:
         return self.data.__iter__()
 
 
@@ -1024,7 +1024,6 @@ class Grid[T]:
         """
         Find the first point with the given value.
         """
-        []
         for point, v in self.points.items():
             if v == value:
                 yield point
@@ -1039,7 +1038,7 @@ class Grid[T]:
 
         Yields (point, matching_neighbour) pairs.
         """
-        for point in self.points.keys():
+        for point in self.points:
             neighbours = [(n, self.points[n]) for n in self.get_neighbours(point, diag=diagonal)]
             if comparison_func((point, self.points[point]), neighbours):
                 yield point, self.points[point]

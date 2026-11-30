@@ -1,13 +1,13 @@
 import math
-import typing as t
+
 import aocd
 
 
-def part_one(depart: int, buses: t.List[int]) -> int:
+def part_one(depart: int, buses: list[int]) -> int:
     return math.prod(min((bus - (depart % bus), bus) for bus in buses))
 
 
-def part_two(buses: t.List[t.Tuple[int, int]]) -> int:
+def part_two(buses: list[tuple[int, int]]) -> int:
     # buses = [(7, 0), (13, 1), (59, 4), (31, 6), (19, 7)]
     t = 0
     combined_factor = 1

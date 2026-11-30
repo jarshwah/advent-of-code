@@ -1,8 +1,7 @@
-import typing as t
 import aocd
 
 
-def solve_dict(data: t.List[int], target=2020) -> int:
+def solve_dict(data: list[int], target=2020) -> int:
     """
     Store last turn per spoken number in a dictionary
 
@@ -17,7 +16,7 @@ def solve_dict(data: t.List[int], target=2020) -> int:
     return speak
 
 
-def solve_preallocate(data: t.List[int], target=2020) -> int:
+def solve_preallocate(data: list[int], target=2020) -> int:
     """
     Preallocate an array to avoid hash overhead.
 

@@ -1,5 +1,4 @@
 import itertools
-import typing as t
 
 import aocd
 import networkx as nx
@@ -9,7 +8,7 @@ outer_parser = compile("{} bag")
 inner_parser = compile("{:d} {} bag")
 
 
-def build_graph(rules: t.List[str]) -> nx.DiGraph:
+def build_graph(rules: list[str]) -> nx.DiGraph:
     graph = nx.DiGraph()
     for rule in rules:
         outer_colour = outer_parser.search(rule)[0]

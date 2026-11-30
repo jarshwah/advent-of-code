@@ -19,7 +19,7 @@ def part_one(raw: str) -> int:
     points = [current]
     lines = utils.Input(raw).lines().strings
     for line in lines:
-        direction, steps_s, color = line.split()
+        direction, steps_s, _color = line.split()
         for _ in range(int(steps_s)):
             current = utils.point_add(current, DIRS[direction])
             points.append(current)

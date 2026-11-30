@@ -3,6 +3,7 @@ from ast import literal_eval
 from functools import cmp_to_key
 
 import aocd
+
 import utils
 from utils import first
 

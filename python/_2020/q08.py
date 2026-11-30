@@ -1,12 +1,10 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-import typing as t
-import aocd
 from enum import Enum
 
+import aocd
 from parse import compile
-
 
 parser = compile("{opcode} {num:d}")
 
@@ -33,7 +31,7 @@ class Instruction:
         self.opcode = OpCode[opcode]
         self.num = num
 
-    def execute(self, pointer: int, acc: int) -> t.Tuple[int, int]:
+    def execute(self, pointer: int, acc: int) -> tuple[int, int]:
         return self._exec(pointer, acc, self.opcode, self.num)
 
     def flipped(self) -> Instruction:
@@ -41,7 +39,7 @@ class Instruction:
             return self
         return Instruction(self.opcode.flip().value, self.num)
 
-    def _exec(self, pointer: int, acc: int, opcode: OpCode, num: int) -> t.Tuple[int, int]:
+    def _exec(self, pointer: int, acc: int, opcode: OpCode, num: int) -> tuple[int, int]:
         if opcode == OpCode.nop:
             return pointer + 1, acc
         elif opcode == OpCode.acc:
@@ -55,10 +53,10 @@ class Instruction:
 class Frame:
     pointer: int
     acc: int
-    seen: t.Set
+    seen: set
 
 
-def part_one(instructions: t.List[Instruction]) -> int:
+def part_one(instructions: list[Instruction]) -> int:
     seen = set()
     acc = pointer = 0
     while pointer not in seen:
@@ -67,11 +65,11 @@ def part_one(instructions: t.List[Instruction]) -> int:
     return acc
 
 
-def part_two(instructions: t.List[Instruction]) -> int:
+def part_two(instructions: list[Instruction]) -> int:
     seen = set()
     acc = pointer = 0
     flip_back = -1
-    stack: t.List[Frame] = []
+    stack: list[Frame] = []
     while pointer < len(instructions):
         if pointer in seen:
             if flip_back >= 0:
@@ -94,7 +92,7 @@ def part_two(instructions: t.List[Instruction]) -> int:
 
 
 if __name__ == "__main__":
-    instructions: t.List[Instruction] = [
+    instructions: list[Instruction] = [
         Instruction(**parser.search(instruction).named)
         for instruction in aocd.get_data(day=8, year=2020).splitlines()
     ]

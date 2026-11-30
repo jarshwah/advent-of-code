@@ -1,3 +1,4 @@
+import itertools
 from collections.abc import Sequence
 from functools import cache
 
@@ -32,7 +33,7 @@ def path_to_dirstring(path: list[Point]) -> DirStr:
     """
     Convert a path of points to a string of directions.
     """
-    moves = [utils.moved(start, end) for start, end in zip(path, path[1:])]
+    moves = [utils.moved(start, end) for start, end in itertools.pairwise(path)]
     return "".join(moves)
 
 
@@ -45,7 +46,7 @@ def trim_paths(paths: Sequence[DirStr]) -> Sequence[DirStr]:
     trimmed = []
     for path in paths:
         turns = 0
-        for d1, d2 in zip(path, path[1:]):
+        for d1, d2 in itertools.pairwise(path):
             if d1 != d2:
                 turns += 1
         if turns < 2:

@@ -1,12 +1,12 @@
 import contextlib
 import itertools
 from collections import deque
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Iterable, Iterator
 from copy import deepcopy
 from dataclasses import dataclass, field
 from enum import IntEnum, unique
 from functools import cache
-from typing import Any, Iterable, Self, assert_never
+from typing import Any, ClassVar, Self, assert_never
 
 
 class Halt(Exception):
@@ -102,8 +102,8 @@ class Param:
 
 @dataclass
 class Instruction:
-    opcode: OpCode
-    arity: int
+    opcode: ClassVar[OpCode]
+    arity: ClassVar[int]
     params: list[Param]
 
     def __post_init__(self) -> None:
@@ -112,14 +112,12 @@ class Instruction:
     def __len__(self) -> int:
         return self.arity + 1
 
-    def visit(self, intcode: "IntCode") -> int:
+    def visit(self, intcode: IntCode) -> int:
         raise NotImplementedError
 
     @classmethod
     def build(cls, ptr: Pointer, modes: Iterable[ParamMode]) -> Self:
         return cls(
-            opcode=cls.opcode,
-            arity=cls.arity,
             params=[
                 Param(ptr + ptrn, mode)
                 for ptrn, mode in zip(
@@ -131,10 +129,10 @@ class Instruction:
 
 
 class InstructionAdd(Instruction):
-    opcode: OpCode = OpCode.ADD
-    arity: int = 3
+    opcode: ClassVar[OpCode] = OpCode.ADD
+    arity: ClassVar[int] = 3
 
-    def visit(self, intcode: "IntCode") -> int:
+    def visit(self, intcode: IntCode) -> int:
         memory = intcode.memory
         p1 = memory.read(self.params[0].resolve(memory, intcode.relative_base))
         p2 = memory.read(self.params[1].resolve(memory, intcode.relative_base))
@@ -144,10 +142,10 @@ class InstructionAdd(Instruction):
 
 
 class InstructionMul(Instruction):
-    opcode: OpCode = OpCode.MUL
-    arity: int = 3
+    opcode: ClassVar[OpCode] = OpCode.MUL
+    arity: ClassVar[int] = 3
 
-    def visit(self, intcode: "IntCode") -> int:
+    def visit(self, intcode: IntCode) -> int:
         memory = intcode.memory
         p1 = memory.read(self.params[0].resolve(memory, intcode.relative_base))
         p2 = memory.read(self.params[1].resolve(memory, intcode.relative_base))
@@ -157,18 +155,18 @@ class InstructionMul(Instruction):
 
 
 class InstructionHalt(Instruction):
-    opcode: OpCode = OpCode.HALT
-    arity: int = 0
+    opcode: ClassVar[OpCode] = OpCode.HALT
+    arity: ClassVar[int] = 0
 
-    def visit(self, intcode: "IntCode") -> int:
+    def visit(self, intcode: IntCode) -> int:
         raise Halt
 
 
 class InstructionInput(Instruction):
-    opcode: OpCode = OpCode.INPUT
-    arity: int = 1
+    opcode: ClassVar[OpCode] = OpCode.INPUT
+    arity: ClassVar[int] = 1
 
-    def visit(self, intcode: "IntCode") -> int:
+    def visit(self, intcode: IntCode) -> int:
         memory = intcode.memory
         p1 = self.params[0].resolve(memory, intcode.relative_base)
         memory.write(p1, next(intcode.input))
@@ -176,10 +174,10 @@ class InstructionInput(Instruction):
 
 
 class InstructionOutput(Instruction):
-    opcode: OpCode = OpCode.OUTPUT
-    arity: int = 1
+    opcode: ClassVar[OpCode] = OpCode.OUTPUT
+    arity: ClassVar[int] = 1
 
-    def visit(self, intcode: "IntCode") -> int:
+    def visit(self, intcode: IntCode) -> int:
         memory = intcode.memory
         p1 = memory.read(self.params[0].resolve(memory, intcode.relative_base))
         intcode.output.write(p1)
@@ -187,10 +185,10 @@ class InstructionOutput(Instruction):
 
 
 class InstructionJmp1(Instruction):
-    opcode: OpCode = OpCode.JMP1
-    arity: int = 2
+    opcode: ClassVar[OpCode] = OpCode.JMP1
+    arity: ClassVar[int] = 2
 
-    def visit(self, intcode: "IntCode") -> int:
+    def visit(self, intcode: IntCode) -> int:
         memory = intcode.memory
         p1 = memory.read(self.params[0].resolve(memory, intcode.relative_base))
         if p1 != 0:
@@ -199,10 +197,10 @@ class InstructionJmp1(Instruction):
 
 
 class InstructionJmp0(Instruction):
-    opcode: OpCode = OpCode.JMP0
-    arity: int = 2
+    opcode: ClassVar[OpCode] = OpCode.JMP0
+    arity: ClassVar[int] = 2
 
-    def visit(self, intcode: "IntCode") -> int:
+    def visit(self, intcode: IntCode) -> int:
         memory = intcode.memory
         p1 = memory.read(self.params[0].resolve(memory, intcode.relative_base))
         if p1 == 0:
@@ -211,10 +209,10 @@ class InstructionJmp0(Instruction):
 
 
 class InstructionLt(Instruction):
-    opcode: OpCode = OpCode.LT
-    arity: int = 3
+    opcode: ClassVar[OpCode] = OpCode.LT
+    arity: ClassVar[int] = 3
 
-    def visit(self, intcode: "IntCode") -> int:
+    def visit(self, intcode: IntCode) -> int:
         memory = intcode.memory
         p1 = memory.read(self.params[0].resolve(memory, intcode.relative_base))
         p2 = memory.read(self.params[1].resolve(memory, intcode.relative_base))
@@ -224,10 +222,10 @@ class InstructionLt(Instruction):
 
 
 class InstructionEq(Instruction):
-    opcode: OpCode = OpCode.EQ
-    arity: int = 3
+    opcode: ClassVar[OpCode] = OpCode.EQ
+    arity: ClassVar[int] = 3
 
-    def visit(self, intcode: "IntCode") -> int:
+    def visit(self, intcode: IntCode) -> int:
         memory = intcode.memory
         p1 = memory.read(self.params[0].resolve(memory, intcode.relative_base))
         p2 = memory.read(self.params[1].resolve(memory, intcode.relative_base))
@@ -237,10 +235,10 @@ class InstructionEq(Instruction):
 
 
 class InstructionRelBase(Instruction):
-    opcode: OpCode = OpCode.RELBASE
-    arity: int = 1
+    opcode: ClassVar[OpCode] = OpCode.RELBASE
+    arity: ClassVar[int] = 1
 
-    def visit(self, intcode: "IntCode") -> int:
+    def visit(self, intcode: IntCode) -> int:
         memory = intcode.memory
         p1 = memory.read(self.params[0].resolve(memory, intcode.relative_base))
         intcode.relative_base += p1
@@ -336,7 +334,7 @@ class IntCode:
         finally:
             self._executing = False
 
-    def connect_input(self, other: "IntCode") -> None:
+    def connect_input(self, other: IntCode) -> None:
         self.input = other.output
         self.input._pipe_filled = self.run
 
@@ -361,7 +359,7 @@ def chain_intcode_io(*intcodes: IntCode, loop: bool = False) -> None:
 
     Optionally link the final output to the first input when loop is True.
     """
-    for r1, r2 in zip(intcodes, intcodes[1:]):
+    for r1, r2 in itertools.pairwise(intcodes):
         r2.connect_input(r1)
     if loop:
         intcodes[0].connect_input(intcodes[-1])

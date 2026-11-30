@@ -1,5 +1,4 @@
 from collections import deque
-from typing import Deque
 
 import aocd
 
@@ -9,7 +8,7 @@ from utils import Grid, Point
 def both_parts(grid: Grid) -> tuple[int, int]:
     flashes = 0
     a1 = 0
-    queue: Deque[Point] = deque([])
+    queue: deque[Point] = deque([])
 
     def _inc(p):
         grid[p] += 1

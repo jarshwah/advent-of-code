@@ -1,4 +1,3 @@
-import typing as t
 from collections import defaultdict, deque
 
 import aocd
@@ -12,7 +11,7 @@ def solve(data: str, allow_twice: bool) -> int:
         nodes[R].append(L)
     num = 0
     node: str = "start"
-    queue: t.Deque[tuple[str, set[str], bool]] = deque([(node, set(), False)])
+    queue: deque[tuple[str, set[str], bool]] = deque([(node, set(), False)])
     while queue:
         curr, visited, twice = queue.popleft()
         visited = set(visited)
@@ -21,9 +20,8 @@ def solve(data: str, allow_twice: bool) -> int:
             continue
         for n in nodes[curr]:
             if n.islower() and n in visited:
-                if allow_twice:
-                    if not twice and n not in ["start", "end"]:
-                        queue.append((n, visited, True))
+                if allow_twice and not twice and n not in ["start", "end"]:
+                    queue.append((n, visited, True))
                 continue
             visited.add(curr)
             queue.append((n, visited, twice))

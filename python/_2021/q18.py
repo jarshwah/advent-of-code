@@ -1,12 +1,11 @@
 import itertools
 import math
 from ast import literal_eval
-from typing import Optional, Union
 
 import aocd
 
-Expr = Union[list, int]
-MaybeInt = Optional[int]
+Expr = list["Expr"] | int
+MaybeInt = int | None
 
 
 def magnitude(expression: Expr) -> int:
@@ -57,7 +56,7 @@ def split(expression: Expr) -> tuple[Expr, bool]:
     if isinstance(expression, int):
         if expression >= 10:
             left = expression // 2
-            right = int(math.ceil(expression / 2))
+            right = math.ceil(expression / 2)
             return [left, right], True
         return expression, False
     left, right = expression

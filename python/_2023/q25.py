@@ -1,3 +1,4 @@
+import itertools
 import math
 import random
 from collections import Counter
@@ -39,7 +40,7 @@ def part_one_alt(raw: str) -> int:
         for sample in range(20):
             from_node, to_node = random.sample(nodes, 2)
             path = nx.dijkstra_path(graph, from_node, to_node)
-            for fnode, tnode in zip(path, path[1:]):
+            for fnode, tnode in itertools.pairwise(path):
                 seen[tuple(sorted((fnode, tnode)))] += 1
         most_seen = seen.most_common(1)[0][0]
         graph.remove_edges_from([most_seen])

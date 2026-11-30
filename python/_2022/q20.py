@@ -1,6 +1,7 @@
 import dataclasses
 
 import aocd
+
 import utils
 
 
@@ -10,7 +11,7 @@ class Num:
     position: int
 
     def __str__(self) -> str:
-        print(self.value)
+        return self.value
 
 
 def solve(raw: str, targets: list[int], key: int, iterations: int) -> int:

@@ -1,3 +1,5 @@
+import itertools
+
 import utils
 
 
@@ -11,7 +13,7 @@ class Puzzle(utils.Puzzle):
         def valid(n: int) -> bool:
             doubles = False
             ns = str(n)
-            for n1, n2 in zip(ns, ns[1:]):
+            for n1, n2 in itertools.pairwise(ns):
                 if n1 == n2:
                     doubles = True
                 if n2 < n1:

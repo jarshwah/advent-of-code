@@ -1,9 +1,7 @@
-import typing as t
-
 import aocd
 
 
-def traverse(treemap: t.List[str], down: int, right: int) -> int:
+def traverse(treemap: list[str], down: int, right: int) -> int:
     width = len(treemap[0])
     depth = len(treemap)
     pos = (0, 0)
@@ -15,11 +13,11 @@ def traverse(treemap: t.List[str], down: int, right: int) -> int:
     return ouchies
 
 
-def part_one(treemap: t.List[str]) -> int:
+def part_one(treemap: list[str]) -> int:
     return traverse(treemap, 1, 3)
 
 
-def part_two(treemap: t.List[str]) -> int:
+def part_two(treemap: list[str]) -> int:
     return (
         traverse(treemap, 1, 1)
         * traverse(treemap, 1, 3)

@@ -1,6 +1,7 @@
 from collections import deque
 
 import aocd
+
 import utils
 
 
