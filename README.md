@@ -22,11 +22,9 @@ import utils
 
 
 class Puzzle(utils.Puzzle):
-    def part_one(self, input: utils.Input) -> str | int:
-        ...
+    def part_one(self, input: utils.Input) -> str | int: ...
 
-    def part_two(self, input: utils.Input) -> str | int:
-        ...
+    def part_two(self, input: utils.Input) -> str | int: ...
 
 
 if __name__ == "__main__":

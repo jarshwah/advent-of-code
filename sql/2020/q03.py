@@ -1,6 +1,7 @@
-import aocd
 import math
 import sqlite3
+
+import aocd
 
 
 def part_one(db: sqlite3.Connection) -> int:
