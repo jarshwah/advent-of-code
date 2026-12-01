@@ -5,13 +5,19 @@ import utils
 
 
 class Puzzle(utils.Puzzle):
+    """
+    Find items based on their inventory ids.
+    """
+
     def part_one(self, input: utils.Input) -> str | int:
-        inventory = Counter(input.lines().strings)
-        return prod(int(name) for name, _val in inventory.most_common(3))
+        """The 3 most common inventory ids"""
+        inventory = Counter(input.lines().numbers)
+        return prod(name[0] for name in inventory.most_common(3))
 
     def part_two(self, input: utils.Input) -> str | int:
-        inventory = Counter(input.lines().strings)
-        return prod(int(name) for name, _val in inventory.most_common()[-3:])
+        """The 3 least common inventory ids"""
+        inventory = Counter(input.lines().numbers)
+        return prod(name[0] for name in inventory.most_common()[-3:])
 
 
 if __name__ == "__main__":
