@@ -12,12 +12,12 @@ class Puzzle(utils.Puzzle):
     def part_one(self, input: utils.Input) -> str | int:
         """The 3 most common inventory ids"""
         inventory = Counter(input.lines().numbers)
-        return prod(name[0] for name in inventory.most_common(3))
+        return prod(i for i, _n in inventory.most_common(3))
 
     def part_two(self, input: utils.Input) -> str | int:
         """The 3 least common inventory ids"""
         inventory = Counter(input.lines().numbers)
-        return prod(name[0] for name in inventory.most_common()[-3:])
+        return prod(i for i, _n in inventory.most_common()[-3:])
 
 
 if __name__ == "__main__":
