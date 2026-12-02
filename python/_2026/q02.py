@@ -1,3 +1,5 @@
+from itertools import pairwise
+
 import utils
 
 PATH = "roygbv"
@@ -9,37 +11,22 @@ class Puzzle(utils.Puzzle):
     """
 
     def part_one(self, input: utils.Input) -> str | int:
-        program = input.string
-        pointer = 0
-        distance = 0
-        for inst in program:
-            next_pointer = PATH.index(inst)
-            distance += (
-                (next_pointer - pointer) % len(PATH) if pointer != next_pointer else len(PATH)
-            )
-            pointer = next_pointer
-        return distance
+        return sum(
+            ((PATH.index(next_inst) - PATH.index(inst)) % len(PATH)) or len(PATH)
+            for inst, next_inst in pairwise("r" + input.string)
+        )
 
     def part_two(self, input: utils.Input) -> str | int:
         """
         How far does it go if we rearrange instructions to go the furthest possible?
         """
-        program = input.string
-        # We start at "r", so rearrange the path so that "r" sorts at the beginning, so we
-        # get the biggest jump possible.
-        NEW_PATH = PATH[1:] + PATH[0]
-        # Sort the program so that we always attempt self next, or the
-        # previous step, as that's the biggest step possible.
-        new_program = sorted(program, key=NEW_PATH.index, reverse=True)
-        pointer = 0
-        distance = 0
-        for inst in new_program:
-            next_pointer = PATH.index(inst)
-            distance += (
-                (next_pointer - pointer) % len(PATH) if pointer != next_pointer else len(PATH)
-            )
-            pointer = next_pointer
-        return distance
+        # Reverse the path so we're always looking at the furthest next best step, but
+        # put "r" at the end because that's our starting point. Then sort.
+        new_program = "".join(sorted(input.string, key=(PATH[1:] + PATH[0]).index, reverse=True))
+        return sum(
+            ((PATH.index(next_inst) - PATH.index(inst)) % len(PATH)) or len(PATH)
+            for inst, next_inst in pairwise("r" + new_program)
+        )
 
 
 if __name__ == "__main__":
