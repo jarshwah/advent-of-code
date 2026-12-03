@@ -1,8 +1,14 @@
-from itertools import pairwise
+from itertools import pairwise, product
 
 import utils
 
-PATH = "roygbv"
+MAPPED = {c: idx for idx, c in enumerate("roygbv")}
+SZ = len(MAPPED)
+GRAPH = {
+    # adj matrix for distance between each node
+    (inst, next_inst): ((MAPPED[next_inst] - MAPPED[inst]) % SZ) or SZ
+    for inst, next_inst in product("roygbv", repeat=2)
+}
 
 
 class Puzzle(utils.Puzzle):
@@ -11,10 +17,8 @@ class Puzzle(utils.Puzzle):
     """
 
     def part_one(self, input: utils.Input) -> str | int:
-        return sum(
-            ((PATH.index(next_inst) - PATH.index(inst)) % len(PATH)) or len(PATH)
-            for inst, next_inst in pairwise("r" + input.string)
-        )
+
+        return sum(GRAPH[inst, next_inst] for inst, next_inst in pairwise("r" + input.string))
 
     def part_two(self, input: utils.Input) -> str | int:
         """
@@ -22,11 +26,8 @@ class Puzzle(utils.Puzzle):
         """
         # Reverse the path so we're always looking at the furthest next best step, but
         # put "r" at the end because that's our starting point. Then sort.
-        new_program = "".join(sorted(input.string, key=(PATH[1:] + PATH[0]).index, reverse=True))
-        return sum(
-            ((PATH.index(next_inst) - PATH.index(inst)) % len(PATH)) or len(PATH)
-            for inst, next_inst in pairwise("r" + new_program)
-        )
+        new_program = "".join(sorted(input.string, key="oygbvr".index, reverse=True))
+        return sum(GRAPH[inst, next_inst] for inst, next_inst in pairwise("r" + new_program))
 
 
 if __name__ == "__main__":
