@@ -1,3 +1,5 @@
+import itertools
+
 import utils
 
 
@@ -13,6 +15,25 @@ class Puzzle(utils.Puzzle):
         input.data = input.data.replace("#", "1").replace(".", "0")
         grid = input.grid_int()
         return sum(num_squares_diag(grid, point) for point in grid)
+
+    def part_two_alt(self, input: utils.Input) -> str | int:
+        input.data = input.data.replace("#", "1").replace(".", "0")
+        grid = input.grid_int()
+        trees = set(grid.find_all(1))
+        found = 0
+        for p1, p2 in itertools.permutations(trees, 2):
+            if p1 >= p2:
+                continue
+            dr = p2[0] - p1[0]
+            dc = p2[1] - p1[1]
+            if (
+                dc >= 0
+                and dr > 0
+                and (p1[0] + dc, p1[1] - dr) in trees
+                and (p2[0] + dc, p2[1] - dr) in trees
+            ):
+                found += 1
+        return found
 
 
 def num_squares(grid: utils.Grid[int], point: utils.Point) -> int:
