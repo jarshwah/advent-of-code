@@ -10,8 +10,9 @@ class Puzzle(utils.Puzzle):
 
     def pattern_length(self, pattern: str) -> int:
         # Does every n-th item match (ignoring ?)
+        wildcard = {"?"}
         for nth in range(1, len(pattern) + 1):
-            if all(len(set(pattern[offset::nth]) - {"?"}) <= 1 for offset in range(nth)):
+            if all(len(set(pattern[offset::nth]) - wildcard) <= 1 for offset in range(nth)):
                 return nth
         raise ValueError
 
