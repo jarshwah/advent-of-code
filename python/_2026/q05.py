@@ -61,7 +61,6 @@ class Puzzle(utils.Puzzle):
 
     def part_two(self, input: utils.Input) -> str | int:
         buttons = parse_buttons(input.split(" ").strings)
-        results: set[int] = {0}  # only count distinct nums
         results: dict[int, set[Callable[[int], int]]] = defaultdict(set)
         queue = deque((0, button) for button in buttons)
         while queue:
