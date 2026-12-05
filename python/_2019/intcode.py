@@ -1,7 +1,7 @@
 import contextlib
 import itertools
 from collections import deque
-from collections.abc import Callable, Iterable, Iterator
+from collections.abc import Callable, Generator, Iterable
 from copy import deepcopy
 from dataclasses import dataclass, field
 from enum import IntEnum, unique
@@ -253,7 +253,7 @@ class Pipe:
     Callbacks can be registered to run when output is written or input is requested.
     """
 
-    _queue: deque[int] = field(default_factory=lambda: deque([]))
+    _queue: deque[int] = field(default_factory=deque)
     _fill_pipe: Callable[[], Any] = field(default_factory=lambda: lambda: None, repr=False)
     _pipe_filled: Callable[[], Any] = field(default_factory=lambda: lambda: None, repr=False)
 
@@ -326,7 +326,7 @@ class IntCode:
             self.ptr = inst.visit(self)
 
     @contextlib.contextmanager
-    def executing(self) -> Iterator[None]:
+    def executing(self) -> Generator[None]:
         """Mark the interpreter as executing to prevent re-entrant calls"""
         try:
             self._executing = True

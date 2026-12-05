@@ -9,7 +9,7 @@ import aocd
 from utils import Point
 
 
-class Turn(str, enum.Enum):
+class Turn(enum.StrEnum):
     L = "L"
     R = "R"
 
@@ -165,7 +165,7 @@ def solve(
     return 1000 * (prow + 1) + 4 * (pcol + 1) + facing.value
 
 
-def test():
+def test() -> None:
     # has trailing whitespace so read from file
     test_input = open("./q22.example").read()  # noqa: SIM115
     answer_1 = solve(test_input, edge_map_2d)

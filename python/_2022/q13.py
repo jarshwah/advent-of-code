@@ -45,7 +45,7 @@ def part_two(raw: str) -> int:
     return (sorted_packets.index([[2]]) + 1) * (sorted_packets.index([[6]]) + 1)
 
 
-def test():
+def test() -> None:
     test_input = """[1,1,3,1,1]
 [1,1,5,1,1]
 

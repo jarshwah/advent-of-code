@@ -47,7 +47,7 @@ def part_two(data: str) -> int:
     return ans
 
 
-def test():
+def test() -> None:
     test_input = """NNCB
 
 CH -> B

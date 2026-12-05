@@ -66,7 +66,7 @@ def part_two(raw: str) -> int:
     return solve(grid, neighbours_4d)
 
 
-def test():
+def test() -> None:
     test_input = """.#.
 ..#
 ###"""

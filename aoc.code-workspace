@@ -21,8 +21,8 @@
         ],
         "search.quickOpen.history.filterSortOrder": "recency",
         "[python]": {
-            "editor.formatOnSave": true,
             "editor.defaultFormatter": "charliermarsh.ruff",
+            "editor.formatOnSave": true,
             "editor.formatOnPaste": false,
             "editor.formatOnSaveMode": "file",
             "editor.codeActionsOnSave": {
@@ -39,8 +39,8 @@
             "bin": true,
             "obj": true
         },
-        "python.languageServer": "Pylance",
-        "ty.experimental.rename": true,
+        "editor.formatOnPaste": false,
+        "python.languageServer": "None",
         "ty.inlayHints.variableTypes": false,
         "ty.importStrategy": "fromEnvironment",
         "python.terminal.activateEnvInCurrentTerminal": true,
@@ -83,8 +83,7 @@
         "cursorpyright.analysis.inlayHints.functionReturnTypes": false,
         "cursorpyright.analysis.inlayHints.variableTypes": false,
         "cursorpyright.analysis.logLevel": "Information",
-        "cursorpyright.analysis.useLibraryCodeForTypes": true,
-        "dotnet.defaultSolution": "AoC.slnx"
+        "cursorpyright.analysis.useLibraryCodeForTypes": true
     },
     "launch": {
         "version": "0.2.0",

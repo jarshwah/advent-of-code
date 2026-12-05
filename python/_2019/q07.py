@@ -1,6 +1,6 @@
 import itertools
 
-import intcode
+import intcode  # ty: ignore[import-not-found]
 
 import utils
 
@@ -20,7 +20,7 @@ class Puzzle(utils.Puzzle):
                 runner.input.write(output)
                 output = runner.run()[-1]
             best = max(best, output)
-        return best
+        return best  # ty: ignore[unsound-return]
 
     def part_two(self, input: utils.Input) -> str | int:
         program = input.split(",").numbers
@@ -40,7 +40,7 @@ class Puzzle(utils.Puzzle):
             first_runner.run()
             output = runners[-1].output.dump()[-1]
             best = max(best, output)
-        return best
+        return best  # ty: ignore[unsound-return]
 
 
 if __name__ == "__main__":

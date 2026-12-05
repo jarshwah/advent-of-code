@@ -25,7 +25,7 @@ def part_two(data: str) -> int:
     return len([k for k, v in danger_zone.items() if v >= 2])
 
 
-def test():
+def test() -> None:
     test_input = """0,9 -> 5,9
 8,0 -> 0,8
 9,4 -> 3,4

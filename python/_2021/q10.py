@@ -24,7 +24,7 @@ def both_parts(lines: str) -> tuple[int, int]:
     return a1, int(median(sorted(a2)))
 
 
-def test():
+def test() -> None:
     test_input = """[({(<(())[]>[[{[]{<()<>>
 [(()[<>])]({[<{<<[]>>(
 {([(<{}[<>[]}>{[]{[(<()>

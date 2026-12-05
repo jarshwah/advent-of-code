@@ -21,7 +21,7 @@ def part_two(numbers: list[int]) -> int:
     return min(lc, rc)
 
 
-def test():
+def test() -> None:
     test_input = [16, 1, 2, 0, 4, 2, 7, 1, 2, 14]
     answer_1 = part_one(test_input)
     answer_2 = part_two(test_input)

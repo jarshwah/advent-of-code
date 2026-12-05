@@ -20,7 +20,7 @@ def part_two(numbers: list[int]) -> int:
     return sum(sum(pair[1]) > sum(pair[0]) for pair in itertools.pairwise(windows))
 
 
-def test():
+def test() -> None:
     numbers = [
         199,
         200,

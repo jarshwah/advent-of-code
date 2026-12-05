@@ -68,7 +68,7 @@ def part_one_girvan_newman(raw: str) -> int:
     return math.prod(map(len, nx.connected_components(graph)))
 
 
-def test():
+def test() -> None:
     test_input = """jqt: rhn xhk nvd
 rsh: frs pzl lsr
 xhk: hfx

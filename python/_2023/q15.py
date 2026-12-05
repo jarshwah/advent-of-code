@@ -31,7 +31,7 @@ def part_two(raw: str) -> int:
     )
 
 
-def test():
+def test() -> None:
     test_input = """rn=1,cm-,qp=3,cm=2,qp-,pc=4,ot=9,ab=5,pc-,pc=6,ot=7"""
     answer_1 = part_one(test_input)
     answer_2 = part_two(test_input)

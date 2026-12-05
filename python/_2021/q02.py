@@ -30,7 +30,7 @@ def part_two(data: list[str]) -> int:
     return position * depth
 
 
-def test():
+def test() -> None:
     test_input = """forward 5
 down 5
 forward 8

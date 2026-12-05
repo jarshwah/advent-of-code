@@ -45,7 +45,7 @@ def part_two(data: str) -> None:
         print("".join(" #"[(x, y) in points] for x in range(max_x + 1)))
 
 
-def test():
+def test() -> None:
     test_input = """6,10
 0,14
 9,10

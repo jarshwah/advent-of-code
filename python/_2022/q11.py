@@ -85,7 +85,7 @@ def part_two(monkeys: list[Monkey]) -> int:
     return solve(monkeys, 10000, reducer)
 
 
-def test():
+def test() -> None:
     test_input = """Monkey 0:
   Starting items: 79, 98
   Operation: new = old * 19

@@ -138,7 +138,7 @@ def tumble_topo(brick: Brick) -> int:
     return len(tumbled) - 1
 
 
-def test():
+def test() -> None:
     test_input = """1,0,1~1,2,1
 0,0,2~2,0,2
 0,2,3~2,2,3

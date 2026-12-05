@@ -45,7 +45,7 @@ def part_two(raw: str) -> int:
     return math.lcm(*steps_to_end)
 
 
-def test():
+def test() -> None:
     answer_1 = part_one(
         """LLR
 

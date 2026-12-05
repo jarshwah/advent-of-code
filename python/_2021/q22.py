@@ -110,7 +110,7 @@ def part_two(data: str) -> int:
     return sum(ons.total_volume() for ons in on_structions)
 
 
-def test():
+def test() -> None:
     test_input = """on x=-5..47,y=-31..22,z=-19..33
 on x=-44..5,y=-27..21,z=-14..35
 on x=-49..-1,y=-11..42,z=-10..38

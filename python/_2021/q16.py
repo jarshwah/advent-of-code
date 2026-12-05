@@ -55,7 +55,7 @@ def parse(data: str) -> None:
     return versions, val
 
 
-def test():
+def test() -> None:
     p1_1, _ = parse("8A004A801A8002F478")
     assert p1_1 == 16
     p1_2, _ = parse("620080001611562C8802118E34")

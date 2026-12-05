@@ -15,7 +15,7 @@ NEIGHBOURS = {
 }
 
 
-def print_cycle(cycle: list[utils.Point], grid: utils.Grid):
+def print_cycle(cycle: list[utils.Point], grid: utils.Grid) -> None:
     for point in cycle:
         print(grid[point], end="->")
     print()
@@ -79,7 +79,7 @@ def both_parts(raw: str) -> tuple[int, int]:
             break
 
 
-def test():
+def test() -> None:
     a1, a2 = both_parts(
         """...........
 .S-------7.

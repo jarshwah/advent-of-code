@@ -46,7 +46,7 @@ def solve(raw: str) -> tuple[int, int]:
     return surfaces, surfaces - empty
 
 
-def test():
+def test() -> None:
     test_input = """2,2,2
 1,2,2
 3,2,2

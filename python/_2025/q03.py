@@ -13,10 +13,10 @@ class Puzzle(utils.Puzzle):
     """
 
     def part_one(self, input: utils.Input) -> str | int:
-        return sum([self.biggest(list(map(int, bank)), 2) for bank in input.lines().strings])
+        return sum(self.biggest(list(map(int, bank)), 2) for bank in input.lines().strings)
 
     def part_two(self, input: utils.Input) -> str | int:
-        return sum([self.biggest(list(map(int, bank)), 12) for bank in input.lines().strings])
+        return sum(self.biggest(list(map(int, bank)), 12) for bank in input.lines().strings)
 
     def biggest(self, bank: Sequence[int], num: int) -> int:
         output: list[int] = []

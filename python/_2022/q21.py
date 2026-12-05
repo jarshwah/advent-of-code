@@ -88,7 +88,7 @@ def part_two(raw: str) -> int:
     return model[humn].as_long()
 
 
-def test():
+def test() -> None:
     test_input = """root: pppw + sjmn
 dbpl: 5
 cczh: sllz + lgvd

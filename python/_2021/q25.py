@@ -1,7 +1,7 @@
 import aocd
 
 
-def print_grid(grid):
+def print_grid(grid) -> None:
     for row in grid:
         print("".join(row))
     print()
@@ -86,7 +86,7 @@ def single_pass(data: str) -> int:
     return step
 
 
-def test():
+def test() -> None:
     test_input = """v...>>.vv>
 .vv>>.vv..
 >>.>v>...v

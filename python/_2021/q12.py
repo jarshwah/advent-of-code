@@ -36,7 +36,7 @@ def part_two(data: str) -> int:
     return solve(data, allow_twice=True)
 
 
-def test():
+def test() -> None:
     test_input = """dc-end
 HN-start
 start-kj

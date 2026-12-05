@@ -175,7 +175,7 @@ def combos(parts: dict[str, range], current_workflow: str, workflows: dict) -> i
     return combinations
 
 
-def test():
+def test() -> None:
     test_input = """px{a<2006:qkq,m>2090:A,rfg}
 pv{a>1716:R,A}
 lnx{m>1548:A,A}

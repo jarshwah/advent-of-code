@@ -82,7 +82,7 @@ def solve(raw: str) -> tuple[int, int]:
     raise ValueError(f"{step=} {size_at_10=}")
 
 
-def test():
+def test() -> None:
     test_input = """....#..
 ..###.#
 #...#.#

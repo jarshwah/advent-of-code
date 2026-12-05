@@ -2,7 +2,7 @@ import itertools
 import time
 from enum import StrEnum
 
-import intcode
+import intcode  # ty: ignore[import-not-found]
 
 import utils
 
@@ -39,7 +39,7 @@ class Puzzle(utils.Puzzle):
 
         # Startup!
         tiles = {}
-        game = intcode.IntCode(program[::])
+        game = intcode.IntCode(program.copy())
         output = game.run()
         for step in itertools.batched(output, 3, strict=True):
             xpos, ypos, tile_id = step
@@ -89,7 +89,7 @@ class Puzzle(utils.Puzzle):
                     animator.update(grid)
                     time.sleep(0.005)
 
-        return num_blocks, score
+        return num_blocks, score  # ty: ignore[unsound-return]
 
 
 if __name__ == "__main__":

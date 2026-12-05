@@ -76,7 +76,7 @@ def part_two(raw: str) -> int:
     return path_found
 
 
-def test():
+def test() -> None:
     test_input = """#.#####################
 #.......#########...###
 #######.#########.#.###

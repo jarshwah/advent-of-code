@@ -44,7 +44,7 @@ def part_two(raw: str) -> int:
     return utils.picks_theorem(num_points, area)
 
 
-def test():
+def test() -> None:
     test_input = """R 6 (#70c710)
 D 5 (#0dc571)
 L 2 (#5713f0)

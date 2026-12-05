@@ -1,4 +1,4 @@
-import intcode
+import intcode  # ty: ignore[import-not-found]
 
 import utils
 

@@ -16,7 +16,7 @@ class Num:
 
 def solve(raw: str, targets: list[int], key: int, iterations: int) -> int:
     nums = [Num(val * key, idx) for idx, val in enumerate(utils.Input(raw).lines().integers)]
-    other = nums[:]
+    other = nums.copy()
     positions = len(nums)
     short = positions - 1
     zero = utils.only([n for n in nums if n.value == 0])
@@ -33,7 +33,7 @@ def solve(raw: str, targets: list[int], key: int, iterations: int) -> int:
     return sum(other[target].value for target in real_targets)
 
 
-def test():
+def test() -> None:
     test_input = """1
 2
 -3

@@ -33,7 +33,7 @@ def part_two(raw: str) -> str:
     return "".join([stack[-1] for stack in stacks if stack])
 
 
-def test():
+def test() -> None:
     # fmt: off
     # my editor is chopping off trailing spaces so I'm replacing them with .
     test_input = """    [D] ...

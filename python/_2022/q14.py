@@ -7,7 +7,7 @@ import more_itertools
 import utils
 
 
-class M(str, enum.Enum):
+class M(enum.StrEnum):
     AIR = "."
     ROCK = "#"
     SAND = "O"
@@ -93,8 +93,7 @@ def part_two_alt(raw: str) -> int:
     for path in raw.splitlines():
         paths = [tuple(reversed(literal_eval(point.strip()))) for point in path.split(" -> ")]
         for from_point, to_point in more_itertools.pairwise(paths):
-            for rock in utils.line_algorithm(from_point, to_point):
-                rocks.add(rock)
+            rocks.update(utils.line_algorithm(from_point, to_point))
             floor = max(floor, to_point[0])
             if from_point[0] == to_point[0]:
                 # capture horizontal lines so we can exclude the triangle beneath them
@@ -137,7 +136,7 @@ def print_cave(cave: dict[utils.Point, M]) -> None:
                 print(M.AIR.value, end="")
 
 
-def test():
+def test() -> None:
     test_input = """498,4 -> 498,6 -> 496,6
 503,4 -> 502,4 -> 502,9 -> 494,9"""
     cave = parse(test_input)

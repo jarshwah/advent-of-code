@@ -37,7 +37,7 @@ def solve(raw: str, knots: int) -> int:
     return len(visited)
 
 
-def test():
+def test() -> None:
     test_input = """R 5
 U 8
 L 8

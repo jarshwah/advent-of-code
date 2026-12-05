@@ -133,7 +133,7 @@ class Maze:
         ]:
             yield from self.move_to_hallway(room, room_type)
 
-    def print(self):
+    def print(self) -> None:
         """
         #############
         #..2......9.#
@@ -207,7 +207,7 @@ def part_two(data: str) -> int:
     return solve(maze, 0)
 
 
-def test():
+def test() -> None:
     test_input = """#############
 #..2......9.#
 ###B#C#B#D###

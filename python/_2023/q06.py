@@ -36,7 +36,7 @@ def part_two_alt(raw: str) -> int:
             return idx * 2 - 1
 
 
-def test():
+def test() -> None:
     test_input = """Time:      7  15   30
 Distance:  9  40  200"""
     answer_1 = part_one(test_input)

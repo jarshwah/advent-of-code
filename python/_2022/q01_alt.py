@@ -28,7 +28,7 @@ def part_two(elves: list[Elf]) -> int:
     return sum(elf.total_calories for elf in sorted(elves, reverse=True)[:3])
 
 
-def test():
+def test() -> None:
     data = """1000
 2000
 3000

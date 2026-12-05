@@ -42,7 +42,7 @@ def part_two(raw: str) -> int:
     return solve(raw, all_lowest=True)
 
 
-def test():
+def test() -> None:
     test_input = """Sabqponm
 abcryxxl
 accszExk

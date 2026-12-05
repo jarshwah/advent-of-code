@@ -60,7 +60,7 @@ class Computer:
             B = B ^ C
             out.append(B % 8)
             if A == 0:
-                return out
+                return out  # ty: ignore[unsound-return]
 
 
 class Puzzle(utils.Puzzle):

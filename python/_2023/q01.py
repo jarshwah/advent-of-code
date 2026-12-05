@@ -33,7 +33,7 @@ def part_two(raw: str) -> int:
     return total
 
 
-def test():
+def test() -> None:
     answer_1 = part_one(
         """1abc2
 pqr3stu8vwx

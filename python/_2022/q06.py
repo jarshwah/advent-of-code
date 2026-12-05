@@ -17,7 +17,7 @@ def find_marker(raw: str, marker: int) -> int:
     return 1
 
 
-def test():
+def test() -> None:
     answer_1 = part_one("zcfzfwzzqfrljwzlrfnpqdbhtmscgvjw")
     answer_2 = part_two("""nznrnfrfntjfmvfwmzdfjlvtqnbhcprsg""")
     assert answer_1 == 11, answer_1

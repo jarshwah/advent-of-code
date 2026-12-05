@@ -21,7 +21,7 @@ def part_two(raw: str) -> int:
     )
 
 
-def test():
+def test() -> None:
     test_input = """2-4,6-8
 2-3,4-5
 5-7,7-9

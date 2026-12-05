@@ -35,7 +35,7 @@ class Waypoint:
     ns: int = 1
     ew: int = 10
 
-    def move(self, heading: Heading, units: int):
+    def move(self, heading: Heading, units: int) -> None:
         if heading is Heading.N:
             self.ns += units
         elif heading is Heading.S:
@@ -50,7 +50,7 @@ class Waypoint:
     def coords(self, units: int) -> list[int, int]:
         return [self.ns * units, self.ew * units]
 
-    def rotate(self, degrees: int, right=True):
+    def rotate(self, degrees: int, right=True) -> None:
         degrees = degrees // 90
         if not right:
             degrees = -degrees

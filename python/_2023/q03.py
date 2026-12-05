@@ -44,7 +44,7 @@ def part_two(raw: str) -> int:
     return sum(prod(nums) for nums in gears.values() if len(nums) == 2)
 
 
-def test():
+def test() -> None:
     test_input = """467..114..
 ...*......
 ..35..633.

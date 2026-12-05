@@ -46,7 +46,7 @@ def part_two(data: str) -> int:
     return found
 
 
-def test():
+def test() -> None:
     test_input = "target area: x=20..30, y=-10..-5"
     answer_1 = part_one(test_input)
     answer_2 = part_two(test_input)

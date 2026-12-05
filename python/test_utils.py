@@ -6,32 +6,32 @@ from . import utils
 
 
 class TestInput:
-    def test_string(self):
+    def test_string(self) -> None:
         data = "abc"
         assert utils.Input(data).string == "abc"
 
-    def test_integer(self):
+    def test_integer(self) -> None:
         data = "123"
         assert utils.Input(data).integer == 123
 
-    def test_number(self):
+    def test_number(self) -> None:
         data = "123"
         assert utils.Input(data).number == 123
 
-    def test_float(self):
+    def test_float(self) -> None:
         data = "1.23"
-        assert utils.Input(data).float == 1.23
+        assert utils.Input(data).as_float == 1.23
 
-    def test_scan_ints(self):
+    def test_scan_ints(self) -> None:
         data = "1 2 3"
         assert utils.Input(data).scan_ints() == [1, 2, 3]
 
-    def test_parse(self):
+    def test_parse(self) -> None:
         data = "oh hi there"
         parsed = utils.Input(data).parse("oh {} there")
         assert parsed[0] == "hi"
 
-    def test_lines(self):
+    def test_lines(self) -> None:
         data = dedent(
             """\
             abc
@@ -40,7 +40,7 @@ class TestInput:
         lines = utils.Input(data).lines()
         assert lines.strings == ["abc", "123"]
 
-    def test_columns(self):
+    def test_columns(self) -> None:
         data = dedent(
             """\
             1   3
@@ -49,7 +49,7 @@ class TestInput:
         )
         assert utils.Input(data).columns().numbers == [[1, 8, 4], [3, 2, 5]]
 
-    def test_columns_wide(self):
+    def test_columns_wide(self) -> None:
         data = dedent(
             """\
             1   3   4
@@ -58,11 +58,11 @@ class TestInput:
         )
         assert utils.Input(data).columns().numbers == [[1, 8, 4], [3, 2, 5], [4, 5, 6]]
 
-    def test_split(self):
+    def test_split(self) -> None:
         data = "abc,123"
         assert utils.Input(data).split(",").strings == ["abc", "123"]
 
-    def test_group(self):
+    def test_group(self) -> None:
         data = dedent(
             """\
             abc
@@ -73,7 +73,7 @@ class TestInput:
         )
         assert utils.Input(data).group().strings == [["abc", "123"], ["def", "456"]]
 
-    def test_grid(self):
+    def test_grid(self) -> None:
         data = dedent(
             """\
             a.b
@@ -92,7 +92,7 @@ class TestInput:
         assert grid[2, 2] == "f"
         assert len(grid) == 9
 
-    def test_grid_int(self):
+    def test_grid_int(self) -> None:
         data = dedent(
             """\
             123
@@ -113,7 +113,7 @@ class TestInput:
 
 
 class TestInputList:
-    def test_strings(self):
+    def test_strings(self) -> None:
         data = dedent(
             """\
             abc
@@ -121,7 +121,7 @@ class TestInputList:
         )
         assert utils.Input(data).lines().strings == ["abc", "123"]
 
-    def test_integers(self):
+    def test_integers(self) -> None:
         data = dedent(
             """\
             123
@@ -129,7 +129,7 @@ class TestInputList:
         )
         assert utils.Input(data).lines().integers == [123, 456]
 
-    def test_floats(self):
+    def test_floats(self) -> None:
         data = dedent(
             """\
             1.23
@@ -137,11 +137,11 @@ class TestInputList:
         )
         assert utils.Input(data).lines().floats == [1.23, 4.56]
 
-    def test_scan_ints(self):
+    def test_scan_ints(self) -> None:
         data = "1 2 3\n4 5 something 6"
         assert utils.Input(data).split("\n").scan_ints() == [[1, 2, 3], [4, 5, 6]]
 
-    def test_parse(self):
+    def test_parse(self) -> None:
         data = dedent(
             """\
             Game 1: a b c
@@ -153,7 +153,7 @@ class TestInputList:
         a, b, c, d = results[1]
         assert [a, b, c, d] == ["2", "d", "e", "f"]
 
-    def test_split(self):
+    def test_split(self) -> None:
         data = dedent(
             """\
             abc,123
@@ -163,7 +163,7 @@ class TestInputList:
 
 
 class TestInputGroup:
-    def test_strings(self):
+    def test_strings(self) -> None:
         data = dedent(
             """\
             abc
@@ -174,7 +174,7 @@ class TestInputGroup:
         )
         assert utils.Input(data).group().strings == [["abc", "123"], ["def", "456"]]
 
-    def test_integers(self):
+    def test_integers(self) -> None:
         data = dedent(
             """\
             123
@@ -185,7 +185,7 @@ class TestInputGroup:
         )
         assert utils.Input(data).group().integers == [[123, 456], [789, 12]]
 
-    def test_floats(self):
+    def test_floats(self) -> None:
         data = dedent(
             """\
             1.23
@@ -196,14 +196,14 @@ class TestInputGroup:
         )
         assert utils.Input(data).group().floats == [[1.23, 4.56], [7.89, 0.12]]
 
-    def test_scan_ints(self):
+    def test_scan_ints(self) -> None:
         data = "1 2 3\n4 5 6\n\n7 8 9\n10 11 12"
         assert utils.Input(data).group("\n\n", "\n").scan_ints() == [
             [[1, 2, 3], [4, 5, 6]],
             [[7, 8, 9], [10, 11, 12]],
         ]
 
-    def test_parse(self):
+    def test_parse(self) -> None:
         data = dedent(
             """\
             Game 1: a b c
@@ -223,7 +223,7 @@ class TestInputGroup:
         a, b, c, d = results[1][1]
         assert [a, b, c, d] == ["2", "j", "k", "l"]
 
-    def test_grid(self):
+    def test_grid(self) -> None:
         data = dedent(
             """\
             123
@@ -242,7 +242,7 @@ class TestInputGroup:
         assert grid[2, 2] == "9"
         assert len(grid) == 9
 
-    def test_grid_int(self):
+    def test_grid_int(self) -> None:
         data = dedent(
             """\
             123
@@ -263,7 +263,7 @@ class TestInputGroup:
 
 
 class TestGrid:
-    def test_rows(self):
+    def test_rows(self) -> None:
         data = dedent(
             """\
             abc
@@ -275,7 +275,7 @@ class TestGrid:
         joined = ["".join(row) for row in rows]
         assert joined == ["abc", "123"]
 
-    def test_cols(self):
+    def test_cols(self) -> None:
         data = dedent(
             """\
             abc
@@ -287,7 +287,7 @@ class TestGrid:
         joined = ["".join(col) for col in cols]
         assert joined == ["a1", "b2", "c3"]
 
-    def test_strings(self):
+    def test_strings(self) -> None:
         data = dedent(
             """\
             abc
@@ -296,7 +296,7 @@ class TestGrid:
         grid = utils.Input(data).grid()
         assert grid.strings() == ["abc", "123"]
 
-    def test_hash_key(self):
+    def test_hash_key(self) -> None:
         data = dedent(
             """\
             abc
@@ -305,7 +305,7 @@ class TestGrid:
         grid = utils.Input(data).grid()
         assert grid.hash_key() == "abc123"
 
-    def test_rotate(self):
+    def test_rotate(self) -> None:
         data = dedent(
             """\
             abc
@@ -326,7 +326,7 @@ class TestGrid:
         grid = grid.rotate(-1)
         assert grid.strings() == ["1a", "2b", "3c"]
 
-    def test_transpose(self):
+    def test_transpose(self) -> None:
         data = dedent(
             """\
             abc
@@ -341,7 +341,7 @@ class TestGrid:
 
 
 class TestRotate:
-    def test_rotate_1(self):
+    def test_rotate_1(self) -> None:
         rows = ["abc", "123"]
         assert utils.rotate(rows, 1) == [list("1a"), list("2b"), list("3c")]
         assert utils.rotate(rows, 3) == [list("c3"), list("b2"), list("a1")]
@@ -349,11 +349,11 @@ class TestRotate:
 
 
 class TestShoelace:
-    def test_area(self):
+    def test_area(self) -> None:
         points = [(0, 0), (1, 0), (1, 1), (0, 1)]
         assert utils.shoelace(points) == 1
 
-    def test_larger_area(self):
+    def test_larger_area(self) -> None:
         # fmt: off
         points = [
             # They must be in order, this is going clockwise, but the points
@@ -365,7 +365,7 @@ class TestShoelace:
         # fmt: on
         assert utils.shoelace(points) == 3 == utils.area_inside_boundary(points)
 
-    def test_showlace_iter(self):
+    def test_showlace_iter(self) -> None:
         # fmt: off
         points = [
             # They must be in order, this is going clockwise, but the points
@@ -384,10 +384,10 @@ class TestShoelace:
 
 
 class TestPointAdd:
-    def test_add(self):
+    def test_add(self) -> None:
         assert utils.point_add((1, 2), (3, 4)) == (4, 6)
 
-    def test_add_steps(self):
+    def test_add_steps(self) -> None:
         assert utils.point_add((1, 2), (3, 4), 2) == (7, 10)
 
 
@@ -404,5 +404,5 @@ class TestScanInts:
             ("Button A: 3 Button C: 5 And some more nonsense 7", [3, 5, 7]),
         ],
     )
-    def test_numbers_found(self, data: str, expected: list[int]):
+    def test_numbers_found(self, data: str, expected: list[int]) -> None:
         assert utils.scan_ints(data) == expected

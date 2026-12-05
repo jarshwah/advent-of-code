@@ -27,7 +27,7 @@ def part_two(grid: Grid) -> int:
     return math.prod(top3)
 
 
-def test():
+def test() -> None:
     test_input = """2199943210
 3987894921
 9856789892

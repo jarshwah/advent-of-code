@@ -29,12 +29,12 @@ class Puzzle(utils.Puzzle):
         wires = {}
         for gate_str in gates:
             gate = parse("{left} {gate_type} {right} -> {output}", gate_str)
-            topo.add(gate["output"], gate["left"], gate["right"])
-            wires[gate["output"]] = Wire(
-                name=gate["output"],
+            topo.add(gate["output"], gate["left"], gate["right"])  # ty: ignore[not-subscriptable]
+            wires[gate["output"]] = Wire(  # ty: ignore[not-subscriptable]
+                name=gate["output"],  # ty: ignore[not-subscriptable]
                 output=None,
-                inputs=(gate["left"], gate["right"]),
-                gate_type=gate["gate_type"],
+                inputs=(gate["left"], gate["right"]),  # ty: ignore[not-subscriptable]
+                gate_type=gate["gate_type"],  # ty: ignore[not-subscriptable]
             )
         for i in init:
             wname, val = i.split(": ")
@@ -53,11 +53,11 @@ class Puzzle(utils.Puzzle):
         wires: dict[str, Wire] = {}
         for gate_str in gates:
             gate = parse("{left} {gate_type} {right} -> {output}", gate_str)
-            wires[gate["output"]] = Wire(
-                name=gate["output"],
+            wires[gate["output"]] = Wire(  # ty: ignore[not-subscriptable]
+                name=gate["output"],  # ty: ignore[not-subscriptable]
                 output=None,
-                inputs=(gate["left"], gate["right"]),
-                gate_type=gate["gate_type"],
+                inputs=(gate["left"], gate["right"]),  # ty: ignore[not-subscriptable]
+                gate_type=gate["gate_type"],  # ty: ignore[not-subscriptable]
             )
 
         bad_wires = set()

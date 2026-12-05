@@ -19,7 +19,7 @@ class GameOfSeats:
     boards: tuple[Board, Board]
     board_pointer = 1
 
-    def __init__(self, initial_state: list[str]):
+    def __init__(self, initial_state: list[str]) -> None:
         board_one: Board = []
         board_two: Board = []
         for line in initial_state:
@@ -177,7 +177,7 @@ class GameOfSeats:
             return None
         raise ValueError
 
-    def render(self, board_pointer):
+    def render(self, board_pointer) -> None:
         orig_board = self.boards[board_pointer]
         board = copy.deepcopy(orig_board)
         for y, row in enumerate(orig_board):

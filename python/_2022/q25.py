@@ -22,7 +22,7 @@ def part_one(raw: str) -> str:
     return "".join(TOCHAR[a] for a in reversed(answer))
 
 
-def test():
+def test() -> None:
     test_input = """1=-0-2
 12111
 2=0=

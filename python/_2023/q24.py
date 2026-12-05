@@ -68,7 +68,7 @@ def part_two(raw: str) -> int:
     return solve_xyz(*hailstones)
 
 
-def test():
+def test() -> None:
     test_input = """19, 13, 30 @ -2,  1, -2
 18, 19, 22 @ -1, -1, -2
 20, 25, 34 @ -2, -2, -4

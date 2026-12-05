@@ -8,9 +8,9 @@ from utils import Grid, Point
 def both_parts(grid: Grid) -> tuple[int, int]:
     flashes = 0
     a1 = 0
-    queue: deque[Point] = deque([])
+    queue: deque[Point] = deque()
 
-    def _inc(p):
+    def _inc(p) -> None:
         grid[p] += 1
         if grid[p] > 9:
             queue.append(p)
@@ -39,7 +39,7 @@ def both_parts(grid: Grid) -> tuple[int, int]:
     return -1, -1
 
 
-def test():
+def test() -> None:
     test_input = """5483143223
 2745854711
 5264556173

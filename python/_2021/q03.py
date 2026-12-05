@@ -50,7 +50,7 @@ def part_two(data: list[str]) -> int:
     return oxygen_value * scrubber_value
 
 
-def test():
+def test() -> None:
     test_input = """00100
 11110
 10110

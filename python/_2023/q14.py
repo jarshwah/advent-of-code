@@ -54,7 +54,7 @@ def part_two(raw: str) -> int:
     return north_load(grid)
 
 
-def test():
+def test() -> None:
     test_input = """O....#....
 O.OO#....#
 .....##...

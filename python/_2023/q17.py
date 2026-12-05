@@ -91,7 +91,7 @@ def part_two(raw: str) -> int:
     )
 
 
-def test():
+def test() -> None:
     test_input = """2413432311323
 3215453535623
 3255245654254

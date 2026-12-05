@@ -43,7 +43,7 @@ def part_two(raw: str) -> int:
     return score
 
 
-def test():
+def test() -> None:
     test_input = """A Y
 B X
 C Z"""

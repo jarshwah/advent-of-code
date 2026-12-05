@@ -110,7 +110,7 @@ def solve(data: str) -> tuple[int, int]:
     return num_beacons, max_scanner_distance
 
 
-def test():
+def test() -> None:
     test_input = get_test_report()
     p1, p2 = solve(test_input)
     assert p1 == 79, p1

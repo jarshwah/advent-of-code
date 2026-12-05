@@ -13,7 +13,7 @@ from contextlib import contextmanager
 from copy import deepcopy
 from enum import Enum, StrEnum
 from functools import cached_property
-from typing import Any, Self, TypedDict, TypeVar
+from typing import Self, TypedDict, TypeVar, cast
 
 import aocd
 import networkx as nx
@@ -54,11 +54,11 @@ class Input:
         return scan_ints(self.data)
 
     @property
-    def float(self) -> float:
+    def as_float(self) -> float:
         """Return the input data as a float"""
         return float(self.data)
 
-    def parse(self, parser: str) -> parse.Match | None:
+    def parse(self, parser: str) -> parse.Match | None:  # ty: ignore[missing-attribute]
         """Parse the input data using the provided parser returning a Match or None"""
         return parse.parse(parser, self.string)
 
@@ -81,7 +81,7 @@ class Input:
         return InputList(data=[Input(data=token) for token in self.data.split(sep)])
 
     def group(self, group: str | None = "\n\n", sep: str | None = None) -> InputGroup:
-        """
+        r"""
         Group the input data into multiple lists of lists separated by the provided group separator.
 
         eg.
@@ -155,12 +155,12 @@ class InputList:
         """
         Return a list of floats, one for each line.
         """
-        return [inp.float for inp in self.data]
+        return [inp.as_float for inp in self.data]
 
     def scan_ints(self) -> Sequence[Sequence[int]]:
         return [inp.scan_ints() for inp in self.data]
 
-    def parse(self, *parsers: str) -> Sequence[parse.Match]:
+    def parse(self, *parsers: str) -> Sequence[parse.Match]:  # ty: ignore[missing-attribute]
         """
         Return a list of parsed results, the first parser than matches each lines is used.
         """
@@ -168,7 +168,7 @@ class InputList:
         for s in self.strings:
             for p in parsers:
                 if result := parse.parse(p, s):
-                    results.append(result)
+                    results.append(result)  # ty: ignore[invalid-argument-type]
                     break
             else:
                 raise ValueError(f"{s} was not parsed")
@@ -230,7 +230,7 @@ class InputGroup:
     def scan_ints(self) -> Sequence[Sequence[Sequence[int]]]:
         return [inp.scan_ints() for inp in self.data]
 
-    def parse(self, *parsers: str) -> Sequence[Sequence[parse.Match]]:
+    def parse(self, *parsers: str) -> Sequence[Sequence[parse.Match]]:  # ty: ignore[missing-attribute]
         """
         Parse the input data using the provided parsers for each line within the group.
         """
@@ -388,7 +388,7 @@ def chunked[T](it: Iterable[T], n: int, fillvalue: T | None = None) -> Iterable[
 
     Use itertools.batched for a version that doesn't pad the last chunk.
     """
-    return itertools.zip_longest(*[iter(it)] * n, fillvalue=fillvalue)
+    return itertools.zip_longest(*[iter(it)] * n, fillvalue=fillvalue)  # ty: ignore[invalid-explicit-return]
 
 
 def transpose[T](rows: Sequence[Sequence[T]]) -> Sequence[Sequence[T]]:
@@ -402,7 +402,7 @@ def transpose[T](rows: Sequence[Sequence[T]]) -> Sequence[Sequence[T]]:
     456  25
          36
     """
-    return list(map(list, zip(*rows)))
+    return list(map(list, zip(*rows)))  # ty: ignore[unsound-return]
 
 
 def rotate[T](rows: Sequence[Sequence[T]], rotations: int = 1) -> Sequence[Sequence[T]]:
@@ -418,6 +418,7 @@ def rotate[T](rows: Sequence[Sequence[T]], rotations: int = 1) -> Sequence[Seque
     """
     for _ in range(rotations % 4):
         rows = list(map(list, zip(*reversed(rows))))
+    rows = cast(Sequence[Sequence[T]], rows)
     return rows
 
 
@@ -521,7 +522,7 @@ def point_subtract[T: PointNd](p1: T, p2: T) -> T:
     (8, 8)
     """
     # We know the lengths will be the same, so ignore the type check on return value
-    return tuple(a - b for a, b in zip(p1, p2, strict=True))  # type: ignore [return-value]
+    return tuple(a - b for a, b in zip(p1, p2, strict=True))  # ty: ignore[invalid-explicit-return]
 
 
 def point_add[T: PointNd](p1: T, p2: T, steps: int = 1) -> T:
@@ -532,7 +533,7 @@ def point_add[T: PointNd](p1: T, p2: T, steps: int = 1) -> T:
     (12, 12)
     """
     # We know the lengths will be the same, so ignore the type check on return value
-    return tuple(a + (steps * b) for a, b in zip(p1, p2, strict=True))  # type: ignore [return-value]
+    return tuple(a + (steps * b) for a, b in zip(p1, p2, strict=True))  # ty: ignore[invalid-explicit-return]
 
 
 def sum_points(*points: Point) -> Point:
@@ -897,7 +898,7 @@ class Grid[T]:
     _drawer: GridDrawer
     _animating: bool = False
 
-    def __init__(self, rows: Iterable[Iterable[T]], pad_with: T | None = None):
+    def __init__(self, rows: Iterable[Iterable[T]], pad_with: T | None = None) -> None:
         self.points = {}
         self.pad_with = pad_with
         for r, row in enumerate(rows):
@@ -1013,7 +1014,7 @@ class Grid[T]:
                 yield p
 
     # alias for get_neighbours
-    neighbours = get_neighbours
+    neighbours = get_neighbours  # ruff: ignore[implicit-class-var-in-dataclass]
 
     def get_neigbours_wrapping(
         self, point: Point, diag: bool = False, directions: Sequence[Point] | None = None
@@ -1088,7 +1089,7 @@ class Grid[T]:
                     queue.append(nb)
         return found
 
-    flood_fill = collect_while
+    flood_fill = collect_while  # ruff: ignore[implicit-class-var-in-dataclass]
 
     def collect_recursive(
         self,
@@ -1126,7 +1127,7 @@ class Grid[T]:
         Edges are created between neighbouring points that match the is_connected_func.
         """
         graph: nx.Graph[Point] = nx.DiGraph() if directed else nx.Graph()
-        for point in self.__iter__():
+        for point in iter(self):
             neighbours = self.get_neighbours(point, diag=diagonal)
             for nb in neighbours:
                 if is_connected_func is None or is_connected_func(self, point, nb):
@@ -1203,7 +1204,7 @@ class Grid[T]:
         self._drawer.create_mp4(name, framerate)
 
     @contextmanager
-    def animate(self, on: bool = True) -> Iterator[GridAnimator]:
+    def animate(self, on: bool = True) -> Generator[GridAnimator]:
         animator = GridAnimator(on)
         with animator.animate(self):
             yield animator
@@ -1229,7 +1230,7 @@ class GridAnimator:
         self.header = header
 
     @contextmanager
-    def animate(self, grid: Grid[A]) -> Iterator[Self]:
+    def animate(self, grid: Grid[A]) -> Generator[Self]:
         if self.animating:
             with live.Live(self._get_content(grid), auto_refresh=False) as renderer:
                 self.renderer = renderer
@@ -1380,7 +1381,7 @@ class GridDrawer:
         subprocess.check_call(cmd)
         self.delete_rendered_frames()
 
-    def __deepcopy__(self, memo: Any) -> Self:
+    def __deepcopy__(self, memo: dict[int, object]) -> Self:
         # Do not copy all of the frames.
         return self
 
@@ -1600,4 +1601,4 @@ class Puzzle:
             click.secho(f"Part 2{alt_str}: ", fg="blue", nl=False)
             click.echo(a2)
 
-        return entrypoint()  # type: ignore [no-any-return]
+        return entrypoint()  # ty: ignore[unsound-return]

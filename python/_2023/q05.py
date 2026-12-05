@@ -57,7 +57,7 @@ def part_two(raw: str, start_from: int = 50_000_000) -> int:
         loc += 1
 
 
-def test():
+def test() -> None:
     test_input = """seeds: 79 14 55 13
 
 seed-to-soil map:

@@ -22,7 +22,7 @@ def solve(raw: str) -> int:
     return p1
 
 
-def test():
+def test() -> None:
     test_input = """addx 15
 addx -11
 addx 6

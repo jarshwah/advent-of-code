@@ -66,7 +66,7 @@ def part_two(raw: str) -> int:
     )
 
 
-def test():
+def test() -> None:
     test_input = """((2 + 4 * 9) * (6 + 9 * 8 + 6) + 6) + 2 + 4 * 2
 5 * 9 * (7 * 3 * 3 + 9 * 3 + (8 + 6 * 4))"""
     answer_1 = part_one(test_input)

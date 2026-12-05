@@ -70,7 +70,7 @@ def part_two(raw: str, steps: int) -> int:
     return s1 + N * D1 + N * (N - 1) // 2 * D3
 
 
-def test():
+def test() -> None:
     test_input = """...........
 .....###.#.
 .###.##..#.

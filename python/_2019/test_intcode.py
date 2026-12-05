@@ -5,7 +5,7 @@ from .intcode import IntCode, Pipe
 
 
 class TestInstructionAdd:
-    def test_add_positional(self):
+    def test_add_positional(self) -> None:
         inst = intcode.InstructionAdd.build(
             ptr=0, modes=[intcode.ParamMode.POSITION, intcode.ParamMode.POSITION]
         )
@@ -15,7 +15,7 @@ class TestInstructionAdd:
 
 
 class TestInstructionMul:
-    def test_mul_positional(self):
+    def test_mul_positional(self) -> None:
         inst = intcode.InstructionMul.build(
             ptr=0, modes=[intcode.ParamMode.POSITION, intcode.ParamMode.POSITION]
         )
@@ -25,7 +25,7 @@ class TestInstructionMul:
 
 
 class TestInstructionHalt:
-    def test_hal(self):
+    def test_hal(self) -> None:
         inst = intcode.InstructionHalt.build(
             ptr=0, modes=[intcode.ParamMode.POSITION, intcode.ParamMode.POSITION]
         )
@@ -34,7 +34,7 @@ class TestInstructionHalt:
             inst.visit(ic)
 
 
-def test_add():
+def test_add() -> None:
     """
     ADD instruction will add 1 + 7 (position 3 and position 4) and assign to position 1
     """
@@ -43,7 +43,7 @@ def test_add():
     assert program.memory.read(1) == 8
 
 
-def test_mul():
+def test_mul() -> None:
     """
     MUL instruction will multiply 1 + 7 (position 3 and position 4) and assign to position 1
     """
@@ -52,7 +52,7 @@ def test_mul():
     assert program.memory.read(1) == 7
 
 
-def test_halt():
+def test_halt() -> None:
     """
     HALT immediately exits the program.
     """
@@ -61,7 +61,7 @@ def test_halt():
         program.next()
 
 
-def test_badopcode():
+def test_badopcode() -> None:
     """
     UNKNOWN opcode throws an error.
     """
@@ -80,14 +80,14 @@ def test_badopcode():
         ([1101, 100, -1, 4, 0], [1101, 100, -1, 4, 99]),
     ],
 )
-def test_run(incodes: list[int], outcodes: list[int]):
+def test_run(incodes: list[int], outcodes: list[int]) -> None:
     program = IntCode(incodes)
     program.run()
     assert program.memory.dump() == outcodes
 
 
 class TestIntCode:
-    def test_outputs_input(self):
+    def test_outputs_input(self) -> None:
         """Day 5: program outputs the input"""
         program = IntCode([3, 0, 4, 0, 99], input=Pipe.create([-4]))
         program.run()
@@ -110,7 +110,7 @@ class TestIntCode:
             ([3, 3, 1107, -1, 8, 3, 4, 3, 99], [8], [0]),
         ],
     )
-    def test_input_eq_lt(self, mem, input, result):
+    def test_input_eq_lt(self, mem, input, result) -> None:
         program = IntCode(mem, input=Pipe.create(input))
         program.run()
         assert program.output.dump() == result
@@ -124,12 +124,12 @@ class TestIntCode:
             ([3, 3, 1105, -1, 9, 1101, 0, 0, 12, 4, 12, 99, 1], [5], [1]),
         ],
     )
-    def test_jmp(self, mem, input, result):
+    def test_jmp(self, mem, input, result) -> None:
         program = IntCode(mem, input=Pipe.create(input))
         program.run()
         assert program.output.dump() == result
 
-    def test_day5(self):
+    def test_day5(self) -> None:
         # fmt: off
         mem = [3, 21, 1008, 21, 8, 20, 1005, 20, 22, 107, 8, 21, 20, 1006, 20, 31, 1106, 0, 36, 98, 0, 0, 1002, 21, 125, 20, 4, 20, 1105, 1, 46, 104, 999, 1105, 1, 46, 1101, 1000, 1, 20, 4, 20, 1105, 1, 46, 98, 99]
         # fmt: on
@@ -145,21 +145,21 @@ class TestIntCode:
         program.run()
         assert program.output.dump() == [1001]
 
-    def test_io_chain_looped_shares_io(self):
+    def test_io_chain_looped_shares_io(self) -> None:
         r1 = IntCode([])
         r2 = IntCode([])
         intcode.chain_intcode_io(r1, r2, loop=True)
         assert r1.output == r2.input
         assert r2.output == r1.input
 
-    def test_io_chain_unlooped_shares_io(self):
+    def test_io_chain_unlooped_shares_io(self) -> None:
         r1 = IntCode([])
         r2 = IntCode([])
         intcode.chain_intcode_io(r1, r2, loop=False)
         assert r1.output == r2.input
         assert r2.output != r1.input
 
-    def test_io_chain_looped_propagates_io(self):
+    def test_io_chain_looped_propagates_io(self) -> None:
         # write input to 3, then * 2, then write back to output, then halt.
         # fmt: off
         r1 = IntCode(
@@ -217,10 +217,10 @@ class TestIntCode:
             ([104, 1125899906842624, 99], [1125899906842624]),
         ],
     )
-    def test_day_9(self, mem, result):
+    def test_day_9(self, mem, result) -> None:
         assert IntCode(mem).run() == result
 
-    def test_fork(self):
+    def test_fork(self) -> None:
         program = IntCode([11105, 1, 4, 0, 99], input=Pipe.create([-4]))
         forked = program.fork()
 
@@ -246,14 +246,14 @@ class TestIntCode:
 
 
 class TestMemory:
-    def test_read_negative(self):
+    def test_read_negative(self) -> None:
         with pytest.raises(intcode.SegFault):
             intcode.Memory({0: 0, 1: 1}).read(-4)
 
-    def test_read_high(self):
+    def test_read_high(self) -> None:
         memory = intcode.Memory({0: 0, 1: 1})
         assert memory.read(99999) == 0
 
-    def test_read_existing(self):
+    def test_read_existing(self) -> None:
         memory = intcode.Memory({0: 0, 1: 1})
         assert memory.read(1) == 1

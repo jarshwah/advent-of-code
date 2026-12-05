@@ -71,7 +71,7 @@ def part_two(raw: str) -> int:
     return min(size_of for subdir in root.tree() if (size_of := subdir.size) >= target)
 
 
-def test():
+def test() -> None:
     test_input = """$ cd /
 $ ls
 dir a

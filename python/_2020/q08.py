@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 
 import aocd
 from parse import compile
@@ -9,7 +9,7 @@ from parse import compile
 parser = compile("{opcode} {num:d}")
 
 
-class OpCode(str, Enum):
+class OpCode(StrEnum):
     nop = "nop"
     acc = "acc"
     jmp = "jmp"
@@ -27,7 +27,7 @@ class Instruction:
     opcode: OpCode
     num: int
 
-    def __init__(self, opcode: str, num: int):
+    def __init__(self, opcode: str, num: int) -> None:
         self.opcode = OpCode[opcode]
         self.num = num
 

@@ -173,7 +173,7 @@ def part_two(raw: str, output_gate: str) -> int:
             return math.lcm(*parents.values())
 
 
-def test():
+def test() -> None:
     test_input = """broadcaster -> a
 %a -> inv, con
 &inv -> b

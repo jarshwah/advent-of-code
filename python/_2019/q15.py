@@ -3,7 +3,7 @@ from collections import defaultdict, deque
 from enum import IntEnum, StrEnum
 from typing import assert_never
 
-import intcode
+import intcode  # ty: ignore[import-not-found]
 
 import utils
 
@@ -83,7 +83,7 @@ class Puzzle(utils.Puzzle):
             path_to_oxygen = utils.dijkstra_shortest_path(
                 grid, start, oxygen_position, unmovable=Tile.WALL
             )
-            path_to_droid = utils.dijkstra_best_score(grid, oxygen_position, droid, unmovable="#")
+            path_to_droid = utils.dijkstra_best_score(grid, oxygen_position, droid, unmovable="#")  # ty: ignore[possibly-unresolved-reference]
             steps_to_oxygen = len(path_to_oxygen) - 1
             time_to_fill = max(steps for steps in path_to_droid.values())
 

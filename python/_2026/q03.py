@@ -58,11 +58,13 @@ def num_squares_diag(grid: utils.Grid[int], point: utils.Point) -> int:
 
     return sum(
         # Find a point down and to the right
-        (grid.get((point[0] + rc, point[1] + cc), 0))  # type: ignore [misc]
-        # Then down to the left of the origin, switching row/col offset
-        and (grid.get((point[0] + cc, point[1] - rc), 0))
-        # Then down to the left of the downright match, switching row/col offset
-        and (grid.get((point[0] + rc + cc, point[1] + cc - rc), 0))
+        int(
+            (grid.get((point[0] + rc, point[1] + cc), 0))
+            # Then down to the left of the origin, switching row/col offset
+            and (grid.get((point[0] + cc, point[1] - rc), 0))
+            # Then down to the left of the downright match, switching row/col offset
+            and (grid.get((point[0] + rc + cc, point[1] + cc - rc), 0))  # ty: ignore[invalid-argument-type]
+        )
         for rc in range(1, sz)
         for cc in range(1, sz)
     ) + num_squares(grid, point)

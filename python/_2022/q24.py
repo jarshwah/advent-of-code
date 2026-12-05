@@ -11,7 +11,7 @@ EMPTY = {"."}
 DIRECTIONS = [UP, LEFT, (0, 0), DOWN, RIGHT]
 
 
-def print_board(board: dict[Point, set[str]]):
+def print_board(board: dict[Point, set[str]]) -> None:
     height, width = max(board)
     print()
     for rn in range(height + 1):
@@ -127,7 +127,7 @@ def traverse(boards: list[dict[Point, set[str]]], step: int, start: Point, dest:
     return best
 
 
-def test():
+def test() -> None:
     test_input = """#.######
 #>>.<^<#
 #.<..<<#

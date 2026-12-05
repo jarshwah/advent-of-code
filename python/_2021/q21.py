@@ -50,7 +50,7 @@ def part_two(data: str) -> int:
     return max(w1, w2)
 
 
-def test():
+def test() -> None:
     test_input = """Player 1 starting position: 4
 Player 2 starting position: 8"""
     answer_1 = part_one(test_input)

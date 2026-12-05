@@ -68,7 +68,7 @@ def part_two(raw: str) -> int:
     return sum(shape_required(them, target) + target for them, target in games)
 
 
-def test():
+def test() -> None:
     test_input = """A Y
 B X
 C Z"""

@@ -13,7 +13,7 @@ class Puzzle(utils.Puzzle):
             cols = utils.rotate(lines)
             slots = tuple(col.count("#") for col in cols)
             locks.add(slots) if cols[0][0].startswith("#") else keys.add(slots)
-        height = len(cols[0])
+        height = len(cols[0])  # ty: ignore[possibly-unresolved-reference]
         return sum(
             1
             for key in keys

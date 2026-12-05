@@ -23,18 +23,21 @@ repos:
     # Run the formatter.
     - id: ruff-format
 
+- repo: https://github.com/astral-sh/ty-pre-commit
+  # ty version.
+  rev: v1.1.0
+  hooks:
+    - id: ty
+      # Run against the python/ project so ty finds its pyproject.toml config
+      # (src.exclude, rules) and the python/.venv environment. sql/ is outside
+      # that project root, so it is never checked.
+      args: [--project, python]
+
 - repo: local
   hooks:
     - id: pytest
       name: pytest
       entry: bash -c "cd python && uvx --with-requirements pyproject.toml pytest"
-      language: system
-      pass_filenames: false
-      always_run: true
-
-    - id: mypy
-      name: mypy
-      entry: bash -c "cd python && uvx --with-requirements pyproject.toml mypy ."
       language: system
       pass_filenames: false
       always_run: true

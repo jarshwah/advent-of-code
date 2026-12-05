@@ -17,7 +17,7 @@ def part_two(data: str) -> int:
     return sum(sorted(sum(group) for group in utils.Input(data).group().integers)[-3:])
 
 
-def test():
+def test() -> None:
     test_input = """1000
 2000
 3000

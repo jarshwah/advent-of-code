@@ -30,7 +30,7 @@ def both_parts(raw: str, expand: int) -> int:
     return num_steps
 
 
-def test():
+def test() -> None:
     test_input = """...#......
 .......#..
 #.........

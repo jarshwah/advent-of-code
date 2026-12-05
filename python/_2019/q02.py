@@ -1,6 +1,6 @@
 from contextlib import suppress
 
-import intcode
+import intcode  # ty: ignore[import-not-found]
 
 import utils
 
@@ -26,7 +26,7 @@ class Puzzle(utils.Puzzle):
         original = list(input.split(",").integers)
         for noun in possibles:
             for verb in possibles:
-                program = original[:]
+                program = original.copy()
                 program[1:3] = noun, verb
                 code = intcode.IntCode(program)
                 with suppress(intcode.BadOpcode, intcode.SegFault, intcode.NoInput):

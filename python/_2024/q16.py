@@ -68,7 +68,7 @@ class Puzzle(utils.Puzzle):
         return best_score, len(best_path)
 
 
-def print_path(grid, path, loc, dir):  # type: ignore
+def print_path(grid, path, loc, dir) -> None:
     # Debug the path
     new_grid = deepcopy(grid)
     for point in path:

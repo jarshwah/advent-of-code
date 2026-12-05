@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from collections import deque
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from functools import cached_property
 
 import aocd
@@ -37,7 +37,7 @@ clay = 2 (ore)
 """
 
 
-class Kind(str, Enum):
+class Kind(StrEnum):
     ORE = "ore"
     CLAY = "clay"
     OBSIDIAN = "obsidian"
@@ -210,7 +210,7 @@ def part_one(raw: str, minutes: int) -> int:
     return sum(q.quality() for q in qualities)
 
 
-def test():
+def test() -> None:
     test_input = """Blueprint 1: Each ore robot costs 4 ore. Each clay robot costs 2 ore. Each obsidian robot costs 3 ore and 14 clay. Each geode robot costs 2 ore and 7 obsidian.
 Blueprint 2: Each ore robot costs 2 ore. Each clay robot costs 3 ore. Each obsidian robot costs 3 ore and 8 clay. Each geode robot costs 3 ore and 12 obsidian."""
     answer_1 = part_one(test_input)

@@ -136,7 +136,7 @@ def solve(raw: str, rock_count: int) -> int:
     return height + add
 
 
-def test():
+def test() -> None:
     test_input = """>>><<><>><<<>><>>><<<>>><<<><<<>><>><<>>"""
     answer_1 = solve(test_input, 2022)
     answer_2 = solve(test_input, 1000000000000)

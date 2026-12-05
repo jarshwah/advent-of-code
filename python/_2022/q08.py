@@ -150,7 +150,7 @@ def part_two_alt(raw: str) -> int:
     width = max(grid)[0]
     # look from the left moving right
     for row_num in range(width + 1):
-        last_height = {n: 0 for n in range(10)}
+        last_height = dict.fromkeys(range(10), 0)
         for col_num in range(width + 1):
             location = row_num, col_num
             height = grid[location]
@@ -161,7 +161,7 @@ def part_two_alt(raw: str) -> int:
 
     # look from top moving down
     for col_num in range(width + 1):
-        last_height = {n: 0 for n in range(10)}
+        last_height = dict.fromkeys(range(10), 0)
         for row_num in range(width + 1):
             location = row_num, col_num
             height = grid[location]
@@ -172,7 +172,7 @@ def part_two_alt(raw: str) -> int:
 
     # look from right moving left
     for row_num in range(width, -1, -1):
-        last_height = {n: width for n in range(10)}
+        last_height = dict.fromkeys(range(10), width)
         for col_num in range(width, -1, -1):
             location = row_num, col_num
             height = grid[location]
@@ -183,7 +183,7 @@ def part_two_alt(raw: str) -> int:
 
     # look from bottom moving up
     for col_num in range(width, -1, -1):
-        last_height = {n: width for n in range(10)}
+        last_height = dict.fromkeys(range(10), width)
         for row_num in range(width, -1, -1):
             location = row_num, col_num
             height = grid[location]
@@ -195,7 +195,7 @@ def part_two_alt(raw: str) -> int:
     return max(seen.values())
 
 
-def test():
+def test() -> None:
     test_input = """30373
 25512
 65332

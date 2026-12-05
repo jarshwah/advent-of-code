@@ -97,7 +97,7 @@ def part_two(raw: str) -> int:
     return num_configurations
 
 
-def test():
+def test() -> None:
     test_input = """???.### 1,1,3
 .??..??...?##. 1,1,3
 ?#?#?#?#?#?#?#? 1,3,1,6

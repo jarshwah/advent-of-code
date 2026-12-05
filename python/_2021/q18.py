@@ -99,7 +99,7 @@ def part_two(data: str) -> int:
     return max(magnitude(sums(pair)) for pair in pairs)
 
 
-def test():
+def test() -> None:
     m1 = magnitude([[1, 2], [[3, 4], 5]])
     assert m1 == 143, m1
     m2 = magnitude([[[[8, 7], [7, 7]], [[8, 6], [7, 7]]], [[[0, 7], [6, 6]], [8, 7]]])
