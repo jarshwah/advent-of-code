@@ -1,4 +1,4 @@
-from collections import defaultdict, deque
+from collections import deque
 from collections.abc import Callable, Sequence
 from functools import partial, reduce
 from itertools import product
@@ -61,20 +61,14 @@ class Puzzle(utils.Puzzle):
 
     def part_two(self, input: utils.Input) -> str | int:
         buttons = parse_buttons(input.split(" ").strings)
-        results: dict[int, set[Callable[[int], int]]] = defaultdict(set)
-        queue = deque((0, button) for button in buttons)
+        results: set[int] = set()
+        queue: deque[int] = deque([0])
         while queue:
-            curr, btn = queue.pop()
-            if curr in results and btn in results[curr]:
-                # already calculated this press
+            curr = queue.pop()
+            if curr > 9999 or curr in results:
                 continue
-            results[curr].add(btn)
-
-            curr = btn(curr)
-            if curr > 9999:
-                # only 4 digits, this is an invalid state
-                continue
-            queue.extendleft((curr, button) for button in buttons)
+            results.add(curr)
+            queue.extend(button(curr) for button in buttons)
         return sum(results)
 
 
