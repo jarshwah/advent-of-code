@@ -1,51 +1,27 @@
 from collections import deque
 from collections.abc import Callable, Sequence
-from functools import partial, reduce
+from functools import reduce
 from itertools import product
 
 import utils
-
-
-def replace(rep: int, num: int, curr: int) -> int:
-    return int(str(curr).replace(str(rep), str(num)))
-
-
-def backspace(curr: int) -> int:
-    return curr // 10
-
-
-def append(num: int, curr: int) -> int:
-    return num if curr == 0 else curr * 10 + num
-
-
-def mul(num: int, curr: int) -> int:
-    return curr * num
-
-
-def div(num: int, curr: int) -> int:
-    return curr // num
-
-
-def to_oct(curr: int) -> int:
-    return int(oct(curr)[2:])
 
 
 def parse_buttons(instructions: Sequence[str]) -> list[Callable[[int], int]]:
     buttons: list[Callable[[int], int]] = []
     for inst in instructions:
         if "->" in inst:
-            l, r = map(int, inst[1:-1].split("->"))
-            buttons.append(partial(replace, l, r))
+            left, right = inst[1:-1].split("->")
+            buttons.append(lambda curr, l=left, r=right: int(str(curr).replace(l, r)))
         elif "oct" in inst:
-            buttons.append(to_oct)
+            buttons.append(lambda curr: int(oct(curr)[2:]))
         elif "bksp" in inst:
-            buttons.append(backspace)
+            buttons.append(lambda curr: curr // 10)
         elif "*" in inst:
-            buttons.append(partial(mul, int(inst[2:-1])))
+            buttons.append(lambda curr, mul=int(inst[2:-1]): curr * mul)
         elif "/" in inst:
-            buttons.append(partial(div, int(inst[2:-1])))
+            buttons.append(lambda curr, div=int(inst[2:-1]): curr // div)
         else:
-            buttons.append(partial(append, int(inst[1:-1])))
+            buttons.append(lambda curr, add=int(inst[1:-1]): curr * 10 + add)
     return buttons
 
 
@@ -54,9 +30,13 @@ class Puzzle(utils.Puzzle):
         buttons = parse_buttons(input.split(" ").strings)
         results: set[int] = {0}  # only count distinct nums
 
-        for n in range(1, 4):
-            combos = product(buttons, repeat=n)
-            results.update([reduce(lambda acc, func: func(acc), btns, 0) for btns in combos])
+        results.update(
+            [
+                reduce(lambda acc, func: func(acc), btns, 0)
+                for n in range(1, 4)
+                for btns in product(buttons, repeat=n)
+            ]
+        )
         return sum(results)
 
     def part_two(self, input: utils.Input) -> str | int:
