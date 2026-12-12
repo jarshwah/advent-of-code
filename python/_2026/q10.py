@@ -68,9 +68,6 @@ class Puzzle(utils.Puzzle):
 
         return prod(p1), prod(p2)
 
-    def part_two(self, input: utils.Input) -> str | int:
-        return ""
-
 
 if __name__ == "__main__":
     runner = Puzzle(
