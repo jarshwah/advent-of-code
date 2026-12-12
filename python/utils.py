@@ -814,6 +814,32 @@ def dijkstra_shortest_path[T](
     return seen[target][1]
 
 
+def bfs_best_score[T](
+    grid: Grid[T],
+    start: Point,
+    unmovable: T | None = None,
+) -> dict[Point, int]:
+    """
+    Returns a dictionary of the best score to every reachable point in the grid from start.
+    """
+
+    type Steps = int
+    type Current = Point
+
+    queue: deque[tuple[Steps, Current]] = deque([(0, start)])
+    seen: dict[Point, Steps] = {}
+    while queue:
+        dist, checking = queue.popleft()
+        if checking in seen:
+            continue
+        seen[checking] = dist
+        for nb in grid.neighbours(checking):
+            if nb in seen or grid[nb] == unmovable:
+                continue
+            queue.append((dist + 1, nb))
+    return seen
+
+
 def line_overlaps(l1: Point, l2: Point) -> bool:
     # We allow the line to *touch* > but not *cross* >=
     return max(l1) > min(l2) and max(l2) > min(l1)
