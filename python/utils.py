@@ -3,7 +3,6 @@ from __future__ import annotations
 import contextlib
 import dataclasses
 import itertools
-import math
 import multiprocessing
 import pathlib
 import re
@@ -1367,14 +1366,14 @@ class GridDrawer:
             for idx, frame in enumerate(self.frames, 1)
         ]
         total = len(todo)
-        percent_done = 0
+        reported = 0
         with multiprocessing.Pool() as pool:
-            for result in pool.imap_unordered(render_frame, todo):
-                done = total - len(todo)
-                perc = math.floor((done / total) * 100)
-                if perc > percent_done and perc % 5 == 0:
-                    percent_done = perc
-                    print(f"{done}/{total} ({percent_done}%): {result}")
+            for done, _ in enumerate(pool.imap_unordered(render_frame, todo), 1):
+                # report each time another 5% of the frames are rendered
+                percent = done * 100 // total
+                if percent // 5 > reported // 5:
+                    reported = percent
+                    print(f"{done}/{total} ({percent}%)")
 
     def create_mp4(self, name: str, rate: int = 10) -> None:
         import subprocess
