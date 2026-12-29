@@ -12,7 +12,7 @@ type Entrance = str
 type Exit = str
 type Cost = float
 type Level = int
-type AdjMundane = dict[str, dict[str, int]]
+type AdjMundane = dict[str, dict[str, float]]
 
 
 class Puzzle(utils.Puzzle):
@@ -20,14 +20,12 @@ class Puzzle(utils.Puzzle):
         return "no-answer"
 
     def part_one(self, input: utils.Input) -> str | int:
-        # start anywhere on the left-most-column
-        # end anywhere on the right-most-column
-        # Note: the puzzle is crafted so entry/exit is always at exactly the midpoint at each level, so no
-        # need to try and line up exact entries/exits elsewhere.
-
         # deploy T in recursive mode
         # do that recursive expansion 8 more times
         # then deploy the mundane maps (at level 10)
+        # Enter at the left, exit at the right.
+        # Note: the puzzle is crafted so entry/exit is always at exactly the midpoint at each level, so no
+        # need to try and line up exact entries/exits elsewhere.
 
         MAPS = {}
         parsed = input.group(sep="\n\n").strings
@@ -42,34 +40,29 @@ class Puzzle(utils.Puzzle):
         TR = MAPS["T"]["R"]
         hh = TR.height // 2
         hw = TR.width // 2
-        meta = {
-            "<": (hh, 0),
-            ">": (hh, TR.width - 1),
-            "^": (0, hw),
-            "v": (TR.height - 1, hw),
-        }
+        meta = {"<": (hh, 0), ">": (hh, TR.width - 1), "^": (0, hw), "v": (TR.height - 1, hw)}
+        flip = {"<": ">", "^": "v", ">": "<", "v": "^"}
 
         ALL_DIRS = set(utils.DIRECTIONS_ASCII)
+        BLOCKED = math.inf
 
         @cache
         def go(room: Room, level: Level, entrance: Entrance, direction: Dir) -> Cost:
             # get the cost of beginning in a room, and trying to get to the exit at direction.
             if level == 10:
-                return mun[room].get(entrance, {}).get(direction, math.inf)
+                return mun[room][entrance][direction]
 
             grid = MAPS[room]["R"]
             target = meta[direction]
             # (cost, cell, door of cell we're at)
             heap: list[tuple[Cost, utils.Point, Dir]] = [(0, meta[entrance], entrance)]
-            seen: dict[tuple[utils.Point, Dir], Cost] = {}
             while heap:
                 steps, position, side = heapq.heappop(heap)
                 # There are no cycles, so don't check for been here cheaper
-                seen[(position, side)] = steps
                 for dr in ALL_DIRS - {side}:
                     # cross the current cell from the door we entered by to the door at dr
                     cost = go(grid[position], level + 1, side, dr)
-                    if cost == math.inf:
+                    if cost == BLOCKED:
                         # you shall not pass
                         continue
                     if position == target and dr == direction:
@@ -79,8 +72,8 @@ class Puzzle(utils.Puzzle):
 
                     nb = utils.sum_points(position, utils.DIRECTIONS_ASCII[dr])
                     if nb in grid:
-                        heapq.heappush(heap, (steps + cost, nb, flip(dr)))
-            return math.inf
+                        heapq.heappush(heap, (steps + cost, nb, flip[dr]))
+            return BLOCKED
 
         steps = int(go("T", 1, "<", ">")) - 1  # minus the starting step
         return steps
@@ -101,14 +94,13 @@ def solve_mundane(grid: utils.Grid[str]) -> AdjMundane:
         try:
             pth = utils.dijkstra_shortest_path(grid, meta[cmb[0]], meta[cmb[1]], unmovable="#")
         except KeyError:
+            # max impossible directions to avoid keyerror/defaults later
+            adj[cmb[0]][cmb[1]] = math.inf
+            adj[cmb[1]][cmb[0]] = math.inf
             continue
         adj[cmb[0]][cmb[1]] = len(pth)
         adj[cmb[1]][cmb[0]] = len(pth)
     return dict(adj)
-
-
-def flip(direction: Dir) -> Dir:
-    return {"<": ">", "^": "v", ">": "<", "v": "^"}[direction]
 
 
 if __name__ == "__main__":
