@@ -1012,6 +1012,9 @@ class Grid[T]:
         """
         return max(p[0] for p in self.points) + 1
 
+    def is_edge(self, node: Point) -> bool:
+        return node[0] in (0, self.height - 1) or node[1] in (0, self.width - 1)
+
     @property
     def _directions(self) -> Sequence[Point]:
         return DIRECTIONS_4
