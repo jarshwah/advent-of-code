@@ -4,17 +4,7 @@ type Direction = utils.Point
 type Pos = utils.Point
 type Grid = utils.Grid[frozenset[Direction]]
 
-TILE = {
-    "#": 0,
-    ".": 0,
-    "|": 2,
-    "-": 3,
-    "F": 5,
-    "7": 7,
-    "L": 11,
-    "J": 13,
-}
-TRACES = {t for t in TILE if t not in "#."}
+TILE = {"#": 0, ".": 0, "|": 2, "-": 3, "F": 5, "7": 7, "L": 11, "J": 13}
 
 RESOLVER: dict[frozenset[Direction], str] = {
     frozenset({utils.UP, utils.DOWN}): "|",
@@ -78,8 +68,20 @@ def constrain(grid: Grid, pos: Pos) -> set[Pos]:
     return matches
 
 
+def chain_end(grid: Grid, pos: Pos, direction: Direction) -> Pos:
+    # Follow the solved path all the way back until we hit an unsolved tile.
+    # TODO: this is slow. DisjointSet can help speed this up.
+    prev, cur = pos, utils.sum_points(pos, direction)
+    while len(grid[cur]) == 2:
+        # the way we came from
+        back = utils.point_subtract(prev, cur)
+        # the way to continue on
+        (step,) = grid[cur] - {back}
+        prev, cur = cur, utils.sum_points(cur, step)
+    return cur
+
+
 def deduce(grid: Grid, greedy: bool) -> Grid:
-    # IF GREEDY: attempt to infer from `matches`
     possibles = {pos for pos in grid if len(grid[pos]) > 2}
     stop = set()
     while True:
@@ -91,15 +93,19 @@ def deduce(grid: Grid, greedy: bool) -> Grid:
         for pos in possibles:
             prev_connections = len(grid[pos])
             matches = constrain(grid, pos)
+            if greedy and len(matches) == 1:
+                # If we can loop back to an adjacent tile, then we can remove that
+                # direction from the candidates. If we end somewhere else, the direction
+                # computed won't be in the candidate set anyway and will be a noop.
+                end = chain_end(grid, pos, utils.only(matches))
+                grid[pos] = grid[pos] - {utils.point_subtract(end, pos)}
+
             new_conns = len(grid[pos])
             if prev_connections != new_conns:
                 finished = False
                 if new_conns == 2:
                     # solved
                     stop.add(pos)
-                if len(matches) == 1 and greedy:
-                    # DO PART 2 STUFF here
-                    pass
         if finished:
             break
     return grid
@@ -115,14 +121,12 @@ class Puzzle(utils.Puzzle):
         grid = as_grid(input)
         grid = deduce(grid, greedy=False)
         cost = print_cost(grid)
-        grid.print(missing=".", translate=RESOLVER)
         return cost
 
     def part_two(self, input: utils.Input) -> str | int:
         grid = as_grid(input)
         grid = deduce(grid, greedy=True)
         cost = print_cost(grid)
-        grid.print(missing=".", translate=RESOLVER)
         return cost
 
 
